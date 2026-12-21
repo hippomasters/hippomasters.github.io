@@ -3,31 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aditya Gadwal · AI/ML engineer</title>
+<title>Aditya Gadwal, AI/ML engineer</title>
 <meta name="description" content="Aditya Gadwal, AI/ML engineer: LLM and RAG systems, model compression and serving, forecasting. Five shipped projects with live demos.">
-<meta name="theme-color" content="#0d1115">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d1115'/%3E%3Crect x='3' y='3' width='4' height='4' fill='%23ffb347'/%3E%3Crect x='9' y='3' width='4' height='4' fill='%23ffb347' opacity='.6'/%3E%3Crect x='3' y='9' width='4' height='4' fill='%23ffb347' opacity='.35'/%3E%3Crect x='9' y='9' width='4' height='4' fill='%23ffb347' opacity='.8'/%3E%3C/svg%3E">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#edf1ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1a17" media="(prefers-color-scheme: dark)">
+<script>
+/* set the theme before first paint so there is no flash */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) {}
+  if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f2420'/%3E%3Crect x='3' y='3' width='4' height='10' fill='%235fd0c1'/%3E%3Crect x='9' y='3' width='4' height='6' fill='%23ff7da1'/%3E%3Crect x='9' y='10' width='4' height='3' fill='%23e8f1ed'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="top">
-  <a class="brand" href="#top">Aditya Gadwal</a>
-  <nav aria-label="Projects">
-    <a href="#audio-qa">Audio Q&amp;A</a>
-    <a href="#paddleocr">Document AI</a>
-    <a href="#delhi-pm25">Delhi PM2.5</a>
-    <a href="#vinyl-bar">Vinyl Bar</a>
-    <a href="#okeylitctl">OKeyLitCtl</a>
+<header class="top" id="top-bar">
+  <a class="brand" href="#top" aria-label="Aditya Gadwal, back to top">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><rect x="1" y="2" width="5" height="16" rx="1" fill="var(--a)"/><rect x="8" y="2" width="5" height="9" rx="1" fill="var(--b)"/><rect x="8" y="13" width="5" height="5" rx="1" fill="var(--t1)"/><rect x="15" y="2" width="4" height="16" rx="1" fill="var(--c)"/></svg>
+    <span>Aditya Gadwal</span>
+  </a>
+  <nav aria-label="Projects" id="top-nav">
+    <a href="#audio-qa" data-t="audio-qa">Audio Q&amp;A</a>
+    <a href="#paddleocr" data-t="paddleocr">Document AI</a>
+    <a href="#delhi-pm25" data-t="delhi-pm25">Delhi PM2.5</a>
+    <a href="#vinyl-bar" data-t="vinyl-bar">Vinyl Bar</a>
+    <a href="#okeylitctl" data-t="okeylitctl">OKeyLitCtl</a>
+    <a href="#contact" data-t="contact">Contact</a>
   </nav>
-  <div class="tools">
+  <div class="tools" role="group" aria-label="Page settings">
+    <button class="tool" id="sound-btn" type="button" aria-pressed="true" aria-label="Sound on" title="Sound on">
+      <svg class="i-son" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <svg class="i-soff" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </button>
+    <button class="tool" id="theme-btn" type="button" aria-label="Switch to light theme" title="Switch theme">
+      <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M19.5 14.6A8 8 0 019.4 4.5a8 8 0 1010.1 10.1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    </button>
     <button class="tool" id="motion-btn" type="button" aria-pressed="false" aria-label="Pause motion" title="Pause motion">
-      <svg class="i-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>
-      <svg class="i-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>
+      <svg class="i-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8.5 5v14M15.5 5v14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>
+      <svg class="i-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7.5 4.8v14.4l11.5-7.2z" fill="currentColor"/></svg>
     </button>
     <button class="tool" id="cat-btn" type="button" aria-pressed="true" aria-label="Cat" title="Cat">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 4l3.5 3h7L19 4v8.5a7 7 0 01-14 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="9.5" cy="12" r="1" fill="currentColor"/><circle cx="14.5" cy="12" r="1" fill="currentColor"/></svg>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 4l3.5 3h7L19 4v8.5a7 7 0 01-14 0z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="9.5" cy="12" r="1" fill="currentColor"/><circle cx="14.5" cy="12" r="1" fill="currentColor"/></svg>
     </button>
   </div>
 </header>
@@ -36,48 +59,57 @@
 
 <!-- HERO -->
 <section class="hero" id="top" data-sec="top">
-  <div class="wrap hero-in">
-    <p class="kicker rv">B.Tech AI &amp; ML · NMIMS MPSTME Shirpur · 2023–2027</p>
-    <h1 class="rv"><span>Aditya</span><span>Gadwal</span></h1>
-    <p class="role rv">AI/ML engineer. LLM and RAG systems, model compression and serving, forecasting.</p>
-    <p class="lede rv">Shipped: a meeting Q&amp;A system, two compressed document models on Hugging Face, a daily Delhi air forecast, and two Linux tools.</p>
-    <div class="actions rv">
-      <a class="btn primary" href="#audio-qa">See the work</a>
-      <a class="btn" href="#contact">Contact</a>
+  <div class="wrap hero-grid">
+    <div class="hero-main">
+      <p class="kicker rv">B.Tech student in AI and ML at NMIMS MPSTME Shirpur, class of 2027</p>
+      <h1 class="rv"><span>Aditya</span><span>Gadwal</span></h1>
+      <p class="role rv">AI/ML engineer. LLM and RAG systems, model compression and serving, forecasting.</p>
+      <p class="lede rv">A meeting Q&amp;A system, two compressed document models on Hugging Face, a daily Delhi air forecast and two Linux tools. Each one has a repository, a measured result and a working demo on this page.</p>
+      <div class="actions rv">
+        <a class="btn primary" href="#audio-qa">See the work</a>
+        <a class="btn" href="#contact">Contact</a>
+      </div>
     </div>
+    <nav class="shelf rv" aria-label="The five projects">
+      <a href="#audio-qa"><svg class="spec" data-spec="audio" viewBox="0 0 132 64" aria-hidden="true"></svg><span class="nm">Audio Q&amp;A</span><span class="ds">Ask a meeting recording a question</span></a>
+      <a href="#paddleocr"><svg class="spec" data-spec="doc" viewBox="0 0 132 64" aria-hidden="true"></svg><span class="nm">Document AI</span><span class="ds">A page reader, compressed by 31%</span></a>
+      <a href="#delhi-pm25"><svg class="spec" data-spec="air" viewBox="0 0 132 64" aria-hidden="true"></svg><span class="nm">Delhi PM2.5</span><span class="ds">A 7 day air forecast, every morning</span></a>
+      <a href="#vinyl-bar"><svg class="spec" data-spec="vinyl" viewBox="0 0 132 64" aria-hidden="true"></svg><span class="nm">Vinyl Bar</span><span class="ds">Spotify from the Linux top bar</span></a>
+      <a href="#okeylitctl"><svg class="spec" data-spec="keys" viewBox="0 0 132 64" aria-hidden="true"></svg><span class="nm">OKeyLitCtl</span><span class="ds">Keyboard backlight colours on Linux</span></a>
+    </nav>
   </div>
-  <nav class="strip wrap rv" aria-label="Five projects">
-    <a href="#audio-qa"><span class="glyph g-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>Audio Q&amp;A</b></a>
-    <a href="#paddleocr"><span class="glyph g-shrink" aria-hidden="true"><i></i><i></i><i></i></span><b>Document AI</b></a>
-    <a href="#delhi-pm25"><span class="glyph g-air" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>Delhi PM2.5</b></a>
-    <a href="#vinyl-bar"><span class="glyph g-vinyl" aria-hidden="true"><i></i></span><b>Vinyl Bar</b></a>
-    <a href="#okeylitctl"><span class="glyph g-keys" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>OKeyLitCtl</b></a>
-  </nav>
 </section>
 
-<!-- 01 AUDIO Q&A -->
+<!-- AUDIO Q&A -->
 <section class="story" id="audio-qa" data-sec="audio-qa" aria-labelledby="h-audio">
-  <div class="story-tag"><span class="num">01</span><span>Audio Q&amp;A</span></div>
   <div class="step s-say"><div class="inner">
     <h2 id="h-audio">Ask a meeting recording a question.</h2>
     <p class="lead">You get the answer, who said it and when. It runs on your own computer, so the audio stays with you.</p>
   </div></div>
 
   <div class="step s-demo"><div class="inner wide">
-    <p class="instr">Pick a question.</p>
-    <div class="aq-card demo" aria-label="Interactive demo: asking a sample meeting recording">
+    <p class="instr">Pick a question, then play the cited moment.</p>
+    <div class="aq demo" aria-label="Interactive demo: asking a sample meeting recording">
       <div class="aq-top">
-        <button class="play" id="aq-play" type="button" aria-pressed="false">Play</button>
-        <span class="clock" id="aq-clock">0:00 / 24:10</span>
-        <span class="legend"><i class="s0"></i>Speaker A<i class="s1"></i>Speaker B<i class="s2"></i>Speaker C</span>
+        <button class="play" id="aq-play" type="button" aria-pressed="false" aria-label="Play the recording"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path id="aq-play-ico" d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+        <div class="aq-file"><b>Sprint sync</b><span id="aq-clock">0:00 of 0:34</span></div>
+        <span class="legend" aria-label="Speakers"><i class="s0"></i>Speaker A<i class="s1"></i>Speaker B<i class="s2"></i>Speaker C</span>
       </div>
-      <svg id="aq-svg" viewBox="0 0 960 168" role="img" aria-label="Sample meeting audio in three lanes, one per speaker"></svg>
-      <div class="qs" id="aq-qs" role="group" aria-label="Sample questions"></div>
-      <div class="aq-out" aria-live="polite">
-        <p class="aq-status" id="aq-status">Waiting for a question</p>
-        <p class="aq-answer" id="aq-answer"></p>
-        <div class="aq-cite" id="aq-cite"></div>
+      <div class="aq-wave">
+        <svg id="aq-svg" viewBox="0 0 960 188" role="img" aria-label="Waveform of the sample meeting in three lanes, one per speaker, with a time ruler"></svg>
       </div>
+      <div class="aq-cols">
+        <div class="aq-ts" id="aq-ts" role="log" aria-label="Transcript" tabindex="0"></div>
+        <div class="aq-qa">
+          <div class="qs" id="aq-qs" role="group" aria-label="Sample questions"></div>
+          <div class="aq-out" aria-live="polite">
+            <p class="aq-status" id="aq-status">Waiting for a question</p>
+            <p class="aq-answer" id="aq-answer"></p>
+            <div class="aq-cite" id="aq-cite"></div>
+          </div>
+        </div>
+      </div>
+      <p class="aq-note">A 34 second sample, read by three synthetic voices.</p>
     </div>
   </div></div>
 
@@ -85,12 +117,12 @@
     <dl class="big-figs">
       <div><dd>94.7%</dd><dt>of questions have the right passage among the top five found. 1,037 held-out questions over 60 meetings.</dt></div>
       <div><dd>93.3%</dd><dt>of words are credited to the right speaker, against 88.6% for Whisper with pyannote.</dt></div>
-      <div><dd>26 s</dd><dt>median time from a new 11–31 minute recording to the first answer, on an RTX 4070 Laptop.</dt></div>
+      <div><dd>26 s</dd><dt>median time from a new 11 to 31 minute recording to the first answer, on an RTX 4070 Laptop.</dt></div>
     </dl>
   </div></div>
 
   <div class="step s-how"><div class="inner">
-    <p class="built"><b>Built</b>hybrid retrieval, a reranker, a citation check, a 1,037-question evaluation and CI.</p>
+    <p class="built"><b>Built</b><span>hybrid retrieval, a reranker, a citation check, a 1,037-question evaluation and CI.</span></p>
     <details class="tech">
       <summary>How it works</summary>
       <ol>
@@ -98,7 +130,7 @@
         <li><b>Index.</b> Each speaker turn becomes a passage in SQLite, searchable by keyword (FTS5) and by meaning (sqlite-vec vectors).</li>
         <li><b>Find.</b> Both searches run together, then Qwen3-Reranker keeps the best five passages.</li>
         <li><b>Answer.</b> A local language model through Ollama (LangChain, structured output) returns the answer, the numbers of the passages it used, and whether the question was answerable at all.</li>
-        <li><b>Check.</b> A citation check confirms each cited passage exists and supports the answer.</li>
+        <li><b>Check.</b> Each citation must match a passage that was retrieved. Citations that do not are dropped, and if none are left the app refuses.</li>
       </ol>
       <pre class="code" aria-label="Answer format">{
   "answer": "…",
@@ -110,9 +142,8 @@
   </div></div>
 </section>
 
-<!-- 02 DOCUMENT AI -->
+<!-- DOCUMENT AI -->
 <section class="story" id="paddleocr" data-sec="paddleocr" aria-labelledby="h-paddle">
-  <div class="story-tag"><span class="num">02</span><span>Document AI</span></div>
   <div class="step s-say"><div class="inner">
     <h2 id="h-paddle">A document-reading AI, made smaller.</h2>
     <p class="lead">PaddleOCR-VL-1.6 turns a scanned page into text, tables and formulas. I compressed it so it fits on ordinary hardware.</p>
@@ -120,14 +151,19 @@
 
   <div class="step s-scene"><div class="inner wide">
     <p class="instr">A page goes in. Structured text comes out.</p>
-    <div class="doc">
-      <svg id="pd-page" viewBox="0 0 300 380" role="img" aria-label="A document page with a title, paragraphs, a table and a formula, being read region by region">
-        <rect x="0" y="0" width="300" height="380" rx="8" fill="#f3f1ec"/>
-        <g id="pd-regions"></g>
-        <line id="pd-scan" x1="8" x2="292" y1="0" y2="0" stroke="#d97706" stroke-width="2"/>
-      </svg>
-      <svg class="arrow" viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M3 12h16M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <pre class="md" id="pd-md" aria-label="Text read from the page"></pre>
+    <div class="doc demo" aria-label="Interactive demo: reading a document page">
+      <div class="doc-page">
+        <svg id="pd-page" viewBox="0 0 320 420" role="img" aria-label="A document page with a title, paragraphs, a table and a formula, being read region by region"></svg>
+        <button class="btn small" id="pd-again" type="button">Read the page again</button>
+      </div>
+      <div class="doc-out">
+        <div class="tabs" role="tablist" aria-label="Output format">
+          <button type="button" role="tab" aria-selected="true" id="pd-tab-md" data-f="md">Markdown</button>
+          <button type="button" role="tab" aria-selected="false" id="pd-tab-js" data-f="js">JSON</button>
+          <span class="doc-meta" id="pd-meta">0 of 6 regions read</span>
+        </div>
+        <pre class="md" id="pd-md" aria-label="Text read from the page"></pre>
+      </div>
     </div>
   </div></div>
 
@@ -140,13 +176,20 @@
         <label><input type="radio" name="prec" value="1"><span><b>8 bit</b><i>W8A16</i></span></label>
         <label><input type="radio" name="prec" value="2"><span><b>4 bit</b><i>W4A16</i></span></label>
       </fieldset>
-      <div class="size">
-        <div class="size-n"><span id="pd-gb">1.92</span><small>GB model file</small><em id="pd-delta"></em></div>
-        <div class="size-bar" aria-hidden="true"><i id="pd-bar"></i></div>
-      </div>
-      <div class="pd-pair">
-        <div><p class="n2"><span id="pd-overall">96.38</span><small>out of 100</small></p><p class="lab">Accuracy on a public benchmark</p></div>
-        <div><p class="n2"><span id="pd-sec">6.39</span><small>seconds</small></p><p class="lab">per page, <span id="pd-ph">563</span> pages an hour</p></div>
+      <div class="pd-grid">
+        <div class="size">
+          <div class="size-n"><span id="pd-gb">1.92</span><small>GB model file</small><em id="pd-delta"></em></div>
+          <div class="size-bar" aria-hidden="true"><i id="pd-bar"></i><u style="left:100%"></u></div>
+          <div class="size-ax" aria-hidden="true"><span>0</span><span>0.5</span><span>1.0</span><span>1.5</span><span>1.92 GB</span></div>
+          <div class="pd-pair">
+            <div><p class="n2"><span id="pd-overall">96.38</span><small>out of 100</small></p><p class="lab">Overall score on OmniDocBench v1.6</p></div>
+            <div><p class="n2"><span id="pd-sec">6.39</span><small>seconds</small></p><p class="lab">per page, <span id="pd-ph">563</span> pages an hour</p></div>
+          </div>
+        </div>
+        <figure class="dots-chart">
+          <svg id="pd-dots" viewBox="0 0 420 250" role="img" aria-label="Score for text, tables, formulas and reading order at 16, 8 and 4 bit"></svg>
+          <figcaption id="pd-sub">Score by part, 0 to 100 scale cropped to 85 to 100.</figcaption>
+        </figure>
       </div>
     </div>
   </div></div>
@@ -160,18 +203,17 @@
   </div></div>
 
   <div class="step s-how"><div class="inner">
-    <p class="built"><b>Built</b>GPTQ quantization, vLLM serving, a full 1,651-page benchmark and public Hugging Face releases.</p>
+    <p class="built"><b>Built</b><span>GPTQ quantization, vLLM serving, a full 1,651-page benchmark and public Hugging Face releases.</span></p>
     <details class="tech">
       <summary>How it works</summary>
       <ol>
         <li><b>Layout.</b> PP-DocLayoutV3 finds the regions of a page.</li>
         <li><b>Crops.</b> Each region is cut out as its own image.</li>
-        <li><b>Reading.</b> PaddleOCR-VL-1.6, served with vLLM, reads every crop.</li>
+        <li><b>Reading.</b> PaddleOCR-VL-1.6, served with vLLM, reads every crop. Only this model is quantized.</li>
         <li><b>Output.</b> The page comes back as Markdown and JSON.</li>
         <li><b>Compression.</b> GPTQ weight-only quantization at group size 128 across 234 weight matrices, calibrated on 512 DocLayNet pages.</li>
         <li><b>Test.</b> All 1,651 pages of OmniDocBench v1.6, scored with its official evaluator. A local browser demo compares the three models.</li>
       </ol>
-      <p class="sub-scores" id="pd-sub">Scores for text, tables, formulas and reading order:</p>
     </details>
     <div class="links">
       <a class="repo" href="https://github.com/hippomasters/paddleocr-vl-quantization-capstone" rel="noopener">GitHub repository</a>
@@ -181,9 +223,8 @@
   </div></div>
 </section>
 
-<!-- 03 DELHI PM2.5 -->
+<!-- DELHI PM2.5 -->
 <section class="story" id="delhi-pm25" data-sec="delhi-pm25" aria-labelledby="h-air">
-  <div class="story-tag"><span class="num">03</span><span>Delhi PM2.5 forecast</span></div>
   <div class="step s-say"><div class="inner">
     <h2 id="h-air">How bad will Delhi's air be this week?</h2>
     <p class="lead">A forecast of the fine particles (PM2.5) that harm lungs, for the next 7 days. It updates every morning from 25 government monitoring stations and the weather forecast.</p>
@@ -193,7 +234,7 @@
   <div class="step s-demo"><div class="inner wide">
     <p class="instr">Tap a day to see its likely range.</p>
     <div class="air-chart demo" aria-label="Seven day forecast chart">
-      <div class="chart-scroll" id="chart-scroll" tabindex="0"><svg id="air-svg" viewBox="0 0 1000 380" role="img" aria-label="Recent daily PM2.5 for Delhi followed by the 7 day forecast with its likely range"></svg></div>
+      <div class="chart-scroll" id="chart-scroll" tabindex="0"><svg id="air-svg" viewBox="0 0 1000 420" role="img" aria-label="Recent daily PM2.5 for Delhi followed by the 7 day forecast with its likely range"></svg></div>
       <div class="air-read" id="air-read" aria-live="polite"></div>
     </div>
   </div></div>
@@ -202,15 +243,15 @@
     <p class="instr">Readings come from 25 stations across the city.</p>
     <div class="map-row">
       <figure class="map">
-        <svg id="air-map" viewBox="0 0 360 300" role="img" aria-label="Map of the 25 monitoring stations coloured by their latest reading"></svg>
+        <svg id="air-map" viewBox="0 0 420 340" role="img" aria-label="Map of the 25 monitoring stations coloured by their latest reading"></svg>
         <figcaption id="air-map-cap">25 monitoring stations</figcaption>
       </figure>
       <ul class="scale" aria-label="Colour scale, micrograms per cubic metre">
-        <li style="--c:var(--c-good)"><i></i>Good<span>0–30</span></li>
-        <li style="--c:var(--c-sat)"><i></i>Satisfactory<span>31–60</span></li>
-        <li style="--c:var(--c-mod)"><i></i>Moderate<span>61–90</span></li>
-        <li style="--c:var(--c-poor)"><i></i>Poor<span>91–120</span></li>
-        <li style="--c:var(--c-vp)"><i></i>Very poor<span>121–250</span></li>
+        <li style="--c:var(--c-good)"><i></i>Good<span>0 to 30</span></li>
+        <li style="--c:var(--c-sat)"><i></i>Satisfactory<span>31 to 60</span></li>
+        <li style="--c:var(--c-mod)"><i></i>Moderate<span>61 to 90</span></li>
+        <li style="--c:var(--c-poor)"><i></i>Poor<span>91 to 120</span></li>
+        <li style="--c:var(--c-vp)"><i></i>Very poor<span>121 to 250</span></li>
         <li style="--c:var(--c-sev)"><i></i>Severe<span>above 250</span></li>
       </ul>
     </div>
@@ -225,7 +266,7 @@
   </div></div>
 
   <div class="step s-how"><div class="inner">
-    <p class="built"><b>Built</b>a daily automated data pipeline, a 3-model ensemble, calibrated ranges and a 4-year backtest.</p>
+    <p class="built"><b>Built</b><span>a daily automated data pipeline, a 3-model ensemble, calibrated ranges and a 4-year backtest.</span></p>
     <details class="tech">
       <summary>How it works</summary>
       <ol>
@@ -239,9 +280,8 @@
   </div></div>
 </section>
 
-<!-- 04 VINYL BAR -->
+<!-- VINYL BAR -->
 <section class="story" id="vinyl-bar" data-sec="vinyl-bar" aria-labelledby="h-vinyl">
-  <div class="story-tag"><span class="num">04</span><span>Vinyl Bar</span></div>
   <div class="step s-say"><div class="inner">
     <h2 id="h-vinyl">Spotify, one tap from the top bar.</h2>
     <p class="lead">For Linux desktops. One icon sits in your Waybar, and a native panel opens with what is playing, your playlists and the controls.</p>
@@ -250,37 +290,41 @@
   <div class="step s-demo"><div class="inner wide">
     <p class="instr" id="vb-hint">Tap the vinyl icon in the bar.</p>
     <div class="desk demo" aria-label="Interactive demo: a Waybar with the Vinyl Bar icon">
+      <svg class="wall" viewBox="0 0 600 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><filter id="wb" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="46"/></filter></defs>
+        <rect width="600" height="700" fill="#1d2127"/>
+        <g filter="url(#wb)"><ellipse cx="90" cy="250" rx="220" ry="260" fill="#8a4f33"/><ellipse cx="60" cy="520" rx="170" ry="150" fill="#5e3426"/><ellipse cx="470" cy="170" rx="190" ry="170" fill="#33414f"/><ellipse cx="560" cy="560" rx="160" ry="200" fill="#12161b"/></g>
+      </svg>
       <div class="waybar" role="group" aria-label="Waybar example">
-        <span class="ws"><i class="on"></i><i></i><i></i><i></i></span>
+        <span class="ws" aria-hidden="true"><b class="on">1</b><b>2</b><b>3</b><b>4</b><b>5</b></span>
         <span class="spacer"></span>
+        <span class="wmod" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M2.5 9a14 14 0 0119 0M5.5 12.5a9.500 9.500 0 0113 0M8.500 16a5 5 0 017 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="19" r="1.4" fill="currentColor"/></svg></span>
+        <span class="wmod" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>66%</span>
+        <span class="wmod" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><rect x="2.500" y="7" width="17" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="5" y="9.500" width="9" height="5" fill="currentColor"/><path d="M22 10.500v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>84%</span>
         <button class="wicon" id="vb-icon" type="button" aria-expanded="false" aria-controls="vb-panel" aria-label="Vinyl Bar icon. Opens or closes the panel">
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/><circle cx="12" cy="12" r="2.600" fill="currentColor"/></svg>
         </button>
-        <span class="wclock" id="vb-clock">--:--</span>
+        <span class="wclock" id="vb-clock">Mon 21 Dec 16:42</span>
       </div>
       <div class="vb-panel" id="vb-panel" hidden>
         <div class="vp-now">
-          <div class="record" id="vb-record" aria-hidden="true"><div class="label"></div></div>
-          <div class="np"><b>Paper Lanterns</b><span>Juniper Vale</span><em>Low Tide Hours</em></div>
-          <button class="heart-btn" id="vb-heart" type="button" aria-pressed="true" aria-label="Liked"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.6 3 5 6.4 5c2 0 3.6 1.1 4.6 2.7h2C14 6.1 15.600 5 17.600 5 21 5 23.100 8.600 21.600 11.800 19.500 16.400 12 21 12 21z" fill="currentColor"/></svg></button>
+          <div class="record" id="vb-record" aria-hidden="true"><div class="label"><i></i></div></div>
+          <div class="np"><b id="vb-title">Paper Lanterns</b><span id="vb-artist">Juniper Vale</span><em id="vb-album">Low Tide Hours</em></div>
+          <button class="heart-btn" id="vb-heart" type="button" aria-pressed="true" aria-label="Liked"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 20.500s-7.500-4.500-9.600-9.200C.9 8.100 3 4.800 6.400 4.800c2 0 3.600 1.100 4.600 2.700h2c1-1.600 2.600-2.700 4.600-2.700 3.400 0 5.500 3.300 4 6.500-2.100 4.700-9.600 9.200-9.600 9.200z" fill="currentColor"/></svg></button>
         </div>
-        <div class="vp-time"><span>1:36</span><div class="prog" aria-hidden="true"><i id="vb-prog"></i></div><span>3:45</span></div>
+        <div class="vp-time"><div class="prog" id="vb-seek" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="225" aria-valuenow="96"><i id="vb-prog"></i><u id="vb-thumb"></u></div><span id="vb-t0">1:36</span><span id="vb-t1">3:45</span></div>
         <div class="vp-ctl" role="group" aria-label="Playback">
-          <button type="button" aria-label="Shuffle"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button type="button" aria-label="Previous"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M7 6v12M19 6v12L9 12z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></button>
-          <button type="button" class="pp" id="vb-pp" aria-pressed="true" aria-label="Pause"><svg viewBox="0 0 24 24" width="26" height="26"><path id="vb-pp-ico" d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></button>
-          <button type="button" aria-label="Next"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M17 6v12M5 6v12l10-6z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></button>
-          <button type="button" aria-label="Repeat"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 11V9a3 3 0 013-3h12M16 3l3 3-3 3M20 13v2a3 3 0 01-3 3H5M8 21l-3-3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" id="vb-shuf" aria-label="Shuffle" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 7h3.500c3 0 4.500 2 6 5s3 5 6 5H21M3 17h3.500c1.700 0 2.900-.7 3.900-2M14 8.200c1-.8 2.100-1.200 3.500-1.200H21M18 4l3 3-3 3M18 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" id="vb-prev" aria-label="Previous"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6.500 5.500v13M19 6v12L9 12z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
+          <button type="button" class="pp" id="vb-pp" aria-pressed="true" aria-label="Pause"><svg viewBox="0 0 24 24" width="24" height="24"><path id="vb-pp-ico" d="M8.500 5.500v13M15.500 5.500v13" stroke="currentColor" stroke-width="3.600" stroke-linecap="round" fill="none"/></svg></button>
+          <button type="button" id="vb-next" aria-label="Next"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M17.500 5.500v13M5 6v12l10-6z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
+          <button type="button" id="vb-rep" aria-label="Repeat" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 11V9.500A3.500 3.500 0 017.500 6H20M17 3l3 3-3 3M20 13v1.500a3.500 3.500 0 01-3.500 3.500H4M7 21l-3-3 3-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
-        <div class="vp-vol"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><div class="vol"><i></i></div><span class="dev">Vinyl</span></div>
-        <div class="vp-tabs" role="tablist"><span class="on">Library</span><span>Search</span><span>Queue</span></div>
-        <div class="vp-pills"><span class="on">Playlists</span><span>Albums</span><span>Recently played</span></div>
-        <ul class="vp-list" id="vb-list">
-          <li class="on"><i class="c1"></i><b>Liked Songs</b><span>248 songs</span></li>
-          <li><i class="c2"></i><b>Late Night Drive</b><span>Playlist · 32 songs</span></li>
-          <li><i class="c3"></i><b>Focus Flow</b><span>Playlist · 58 songs</span></li>
-          <li><i class="c4"></i><b>Sunday Kitchen</b><span>Playlist · 24 songs</span></li>
-        </ul>
+        <div class="vp-vol"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M15.500 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><div class="vol" id="vb-vol" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="66"><i></i><u></u></div><button class="dev" id="vb-dev" type="button" aria-label="Output device: Vinyl"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="3" y="4.500" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 20h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Vinyl<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+        <div class="vp-tabs" role="tablist" aria-label="Panel sections"><button type="button" role="tab" aria-selected="true" data-tab="lib">Library</button><button type="button" role="tab" aria-selected="false" data-tab="search">Search</button><button type="button" role="tab" aria-selected="false" data-tab="queue">Queue</button><span class="sp"></span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zm4.100 13c-.2.300-.6.400-.900.200-2.500-1.500-5.600-1.800-9.300-1-.3.100-.7-.1-.8-.5-.1-.3.100-.7.500-.8 4-.9 7.500-.5 10.300 1.200.3.200.4.600.2.900zm1.100-2.600c-.3.400-.7.500-1.100.3-2.800-1.700-7.200-2.200-10.500-1.200-.4.100-.8-.1-1-.5-.1-.4.100-.8.500-1 3.800-1.100 8.600-.6 11.800 1.400.4.200.5.700.3 1zm.1-2.700C14 8.700 8.700 8.500 5.600 9.500c-.5.100-1-.1-1.100-.6-.2-.5.100-1 .6-1.100 3.600-1.100 9.400-.9 13.100 1.300.4.300.6.800.3 1.200-.3.400-.8.600-1.200.4z" fill="currentColor"/></svg><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.800v2.300M12 18.900v2.300M2.800 12h2.300M18.900 12h2.300M5.500 5.500l1.600 1.600M16.900 16.900l1.600 1.600M5.500 18.500l1.600-1.600M16.900 7.100l1.600-1.600" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/></svg></div>
+        <div class="vp-pills" id="vb-pills" role="tablist" aria-label="Library filter"><button type="button" role="tab" aria-selected="true" data-p="playlists">Playlists</button><button type="button" role="tab" aria-selected="false" data-p="albums">Albums</button><button type="button" role="tab" aria-selected="false" data-p="recent">Recently played</button></div>
+        <form class="vp-search" id="vb-search" hidden><label class="sr" for="vb-q">Search Spotify</label><input id="vb-q" type="text" placeholder="Songs, artists, albums" autocomplete="off"></form>
+        <ul class="vp-list" id="vb-list"></ul>
       </div>
     </div>
   </div></div>
@@ -294,13 +338,13 @@
   </div></div>
 
   <div class="step s-how"><div class="inner">
-    <p class="built"><b>Built</b>a GTK 4 app, a native Waybar module and CI packages for three distros.</p>
+    <p class="built"><b>Built</b><span>a GTK 4 app, a Waybar module and CI packages for three distros.</span></p>
     <details class="tech">
       <summary>How it works</summary>
       <ol>
-        <li><b>Bar.</b> A Waybar module shows the icon.</li>
-        <li><b>Panel.</b> A GTK 4 and libadwaita window opens on tap.</li>
-        <li><b>Playback.</b> A local Spotify Connect player does the playing.</li>
+        <li><b>Bar.</b> A Waybar module shows the icon and reads touchpad gestures.</li>
+        <li><b>Panel.</b> A GTK 4 and libadwaita window opens on tap, as a layer panel or a normal window.</li>
+        <li><b>Playback.</b> A local Spotify Connect player does the playing. Play, pause, seek and volume go to it over MPRIS first.</li>
         <li><b>Library.</b> The Spotify Web API supplies playlists and search.</li>
       </ol>
     </details>
@@ -308,9 +352,8 @@
   </div></div>
 </section>
 
-<!-- 05 OKEYLITCTL -->
+<!-- OKEYLITCTL -->
 <section class="story" id="okeylitctl" data-sec="okeylitctl" aria-labelledby="h-okl">
-  <div class="story-tag"><span class="num">05</span><span>OKeyLitCtl</span></div>
   <div class="step s-say"><div class="inner">
     <h2 id="h-okl">Choose your laptop keyboard's backlight colours, on Linux.</h2>
     <p class="lead">OMEN keyboards light up in four zones. This is a Linux kernel module with a command-line tool that sets them through the laptop's firmware.</p>
@@ -319,7 +362,7 @@
   <div class="step s-demo"><div class="inner wide">
     <p class="instr">Pick a zone, then a colour.</p>
     <div class="ok demo" aria-label="Interactive demo: a keyboard with four colour zones">
-      <div class="kb-wrap"><svg id="ok-kb" viewBox="0 0 790 216" role="img" aria-label="Keyboard drawn in four colour zones"></svg><div class="kb-glow" id="kb-glow" aria-hidden="true"></div></div>
+      <div class="kb-wrap"><svg id="ok-kb" viewBox="0 0 1040 348" role="img" aria-label="Keyboard drawn in four colour zones"></svg></div>
       <div class="ok-ctl">
         <div class="zones" id="ok-zones" role="group" aria-label="Zones in firmware order"></div>
         <div class="swatches" id="ok-sw" role="group" aria-label="Colour for the selected zone"></div>
@@ -330,12 +373,12 @@
   <div class="step s-term"><div class="inner wide">
     <p class="instr">The same colours as a command.</p>
     <div class="term">
-      <div class="term-bar"><i></i><i></i><i></i><span>Terminal</span><button type="button" id="ok-copy">Copy command</button></div>
+      <div class="term-bar"><i></i><i></i><i></i><span>aditya@omen: ~</span><button type="button" id="ok-copy">Copy command</button></div>
       <pre class="term-body" id="ok-term" aria-live="polite"></pre>
       <ol class="verify" id="ok-verify"><li>Write the colour bytes</li><li>Read them back</li><li>Compare</li></ol>
       <div class="ok-row">
         <span class="status" id="ok-status" aria-live="polite">Read-back matches the colours you chose.</span>
-        <button type="button" class="btn" id="ok-refuse" aria-pressed="false">Try an unsupported laptop</button>
+        <button type="button" class="btn small" id="ok-refuse" aria-pressed="false">Try an unsupported laptop</button>
       </div>
     </div>
   </div></div>
@@ -349,12 +392,12 @@
   </div></div>
 
   <div class="step s-how"><div class="inner">
-    <p class="built"><b>Built</b>a kernel module, a DKMS package, firmware WMI calls and read-back verification.</p>
+    <p class="built"><b>Built</b><span>a kernel module, a DKMS package, firmware WMI calls and read-back verification.</span></p>
     <details class="tech">
       <summary>How it works</summary>
       <ol>
         <li><b>Kernel module.</b> Talks to the laptop firmware through the WMI interface, installed as a DKMS package.</li>
-        <li><b>Command line.</b> <code>okeylitctl colors RIGHT,CENTER,LEFT,WASD</code> takes four RRGGBB values in firmware order. <code>okeylitctl status</code> shows the current and startup colours.</li>
+        <li><b>Command line.</b> <code>okeylitctl colors RIGHT,CENTER,LEFT,WASD</code> takes four RRGGBB values in firmware order. <code>okeylitctl status</code> shows the current and original colours.</li>
         <li><b>Check.</b> Only the colour bytes are written, and they are read back to verify.</li>
       </ol>
     </details>
@@ -367,15 +410,15 @@
   <div class="wrap contact-grid">
     <div class="contact-main">
       <h2 id="h-contact">Hiring for AI/ML engineering? The code is public.</h2>
-      <p class="lead">Five projects, each with a repository, a measured result and a working demo above. Ask the page about them, or go straight to the source.</p>
+      <p class="lead">Five projects, each with a repository, a measured result and a working demo above. Search my project notes below, or go straight to the source.</p>
       <div class="ask" id="ask">
         <form class="ask-form" id="ask-form" autocomplete="off">
-          <label class="sr" for="ask-q">Ask about my work</label>
+          <label class="sr" for="ask-q">Search my project notes</label>
           <input id="ask-q" type="text" placeholder="Ask about my work" enterkeyhint="send">
           <button class="btn primary" type="submit">Ask</button>
         </form>
         <div class="ask-samples" id="ask-samples"></div>
-        <div class="ask-out" id="ask-out" aria-live="polite"></div>
+        <div class="ask-out" id="ask-out" aria-live="polite"><p class="ask-hint">Keyword search over my project notes. Each answer is quoted from the notes and links to the repository.</p></div>
       </div>
     </div>
     <div class="contact-side">
@@ -386,23 +429,30 @@
         <!-- TODO resume: add PDF link here -->
         <!-- TODO LinkedIn: add profile link here -->
       </ul>
-      <p class="stack-h">Stack</p>
-      <p class="stack">Python · PyTorch · vLLM · LangChain · Ollama · SQLite and sqlite-vec · LightGBM · GPTQ · Hugging Face · GitHub Actions · GTK 4 · C and the Linux kernel</p>
+      <h3 class="stack-h">Stack</h3>
+      <dl class="stack">
+        <div><dt>Languages</dt><dd>Python, C</dd></div>
+        <div><dt>Models</dt><dd>PyTorch, LightGBM, GPTQ, Hugging Face</dd></div>
+        <div><dt>LLM apps</dt><dd>LangChain, Ollama, vLLM, SQLite with FTS5 and sqlite-vec</dd></div>
+        <div><dt>Systems</dt><dd>Linux kernel modules, GTK 4, GitHub Actions</dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
 <footer class="foot">
-  <div class="wrap"><p class="foot-name">Aditya Gadwal</p></div>
+  <div class="wrap foot-row"><p class="foot-name">Aditya Gadwal</p><p class="foot-sub">AI/ML engineer, class of 2027</p></div>
 </footer>
 
 <canvas id="cat" width="32" height="24" role="button" tabindex="0" aria-label="Pet the cat"></canvas>
 <div id="hearts" aria-hidden="true"></div>
 
 <script src="js/core.js"></script>
+<script src="js/sound.js"></script>
 <script src="js/corpus.js"></script>
 <script src="js/ask.js"></script>
 <script src="js/ask-ui.js"></script>
+<script src="js/hero.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/paddle.js"></script>
 <script src="js/pm25.js"></script>
