@@ -1,4 +1,4 @@
-/* Audio Q&A walkthrough on a sample meeting. Plays the first question on its own when the section scrolls into view. */
+/* Audio Q&A: a sample meeting. The answer shape matches the real system: answer, citations, answerable. */
 (function () {
   var $ = APP.$, DUR = 24 * 60 + 10;
   var SP = ['Speaker A', 'Speaker B', 'Speaker C'], COL = ['#5fcfc4', '#ff7d6e', '#a496ff'];
@@ -20,7 +20,7 @@
     { q: 'What price did the vendor quote?', hits: [2, 5, 7, 3, 1], cite: -1, a: 'The recording does not say.' }
   ];
   function fmt(s) { s = Math.floor(s); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
-  var svg = $('#aq-svg'), NS = 'http://www.w3.org/2000/svg', N = 160, BW = 960 / N, bars = [], LANE = [28, 84, 140];
+  var svg = $('#aq-svg'), NS = 'http://www.w3.org/2000/svg', N = 150, BW = 960 / N, bars = [], LANE = [28, 84, 140];
   function rnd(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
   function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; }
   var hl = el('g', {}), lanes = el('g', {});
@@ -31,24 +31,14 @@
     if (k < 0) continue;
     var env = .35 + .65 * Math.abs(Math.sin(i * .21) * .6 + Math.sin(i * .07 + 1) * .4);
     var h = Math.max(5, (rnd(i) * .7 + .25) * env * 46), sp = T[k][2];
-    var r = el('rect', { x: i * BW + 1, width: BW - 2.6, y: LANE[sp] - h / 2, height: h, rx: 1.6, fill: COL[sp], 'class': 'bar' }, lanes);
+    var r = el('rect', { x: i * BW + 1, width: BW - 2.8, y: LANE[sp] - h / 2, height: h, rx: 1.8, fill: COL[sp] }, lanes);
     r.dataset.i = i; bars.push(r);
   }
   var hlr = T.map(function (x) {
-    return el('rect', { x: x[0] / DUR * 960, width: (x[1] - x[0]) / DUR * 960, y: LANE[x[2]] - 26, height: 52, rx: 8, fill: COL[x[2]], opacity: 0 }, hl);
+    var r = el('rect', { x: x[0] / DUR * 960, width: (x[1] - x[0]) / DUR * 960, y: LANE[x[2]] - 27, height: 54, rx: 8, fill: COL[x[2]], opacity: 0 }, hl);
+    r.style.transition = 'opacity .35s'; return r;
   });
-  hlr.forEach(function (r) { r.style.transition = 'opacity .35s'; });
   var ph = el('line', { y1: 0, y2: 168, stroke: '#f1f4f6', 'stroke-width': 2 });
-
-  var list = $('#aq-turns');
-  T.forEach(function (x, k) {
-    var li = document.createElement('li'); li.className = 't' + x[2]; li.tabIndex = 0;
-    var tm = document.createElement('time'), sp = document.createElement('strong'), tx = document.createElement('span');
-    tm.textContent = fmt(x[0]); sp.textContent = SP[x[2]]; tx.textContent = x[3];
-    li.append(tm, sp, tx); list.appendChild(li);
-    function go() { seek(x[0]); }
-    li.addEventListener('click', go); li.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
-  });
 
   var pos = 0, playing = false, last = performance.now();
   function render() {
@@ -67,39 +57,32 @@
     requestAnimationFrame(loop);
   })(performance.now());
 
-  var qs = $('#aq-qs'), steps = APP.$$('#aq-steps li'), ans = $('#aq-answer'), timers = [];
-  function lit(ids, strong) {
-    hlr.forEach(function (r, k) { r.setAttribute('opacity', ids.indexOf(k) > -1 ? (k === strong ? .4 : .18) : 0); });
-    APP.$$('li', list).forEach(function (li, k) {
-      li.classList.toggle('lit', ids.indexOf(k) > -1); li.classList.toggle('dimmed', ids.length > 0 && ids.indexOf(k) < 0);
-    });
-  }
-  function stepOn(i) { steps.forEach(function (s, k) { s.classList.toggle('on', k === i); s.classList.toggle('done', k < i); }); }
+  var qs = $('#aq-qs'), st = $('#aq-status'), ans = $('#aq-answer'), cite = $('#aq-cite'), timers = [];
+  function lit(ids, strong) { hlr.forEach(function (r, k) { r.setAttribute('opacity', ids.indexOf(k) > -1 ? (k === strong ? .42 : .17) : 0); }); }
   function ask(n) {
     timers.forEach(clearTimeout); timers = [];
     var d = Q[n];
     APP.$$('.q', qs).forEach(function (b, k) { b.setAttribute('aria-pressed', String(k === n)); });
-    ans.innerHTML = ''; var p = document.createElement('p'); p.className = 'a-text muted'; p.textContent = 'Searching the recording…'; ans.appendChild(p);
-    var gap = APP.reduced ? 0 : 700;
+    ans.textContent = ''; cite.textContent = ''; lit([]);
+    var gap = APP.reduced ? 0 : 750;
     function at(ms, f) { if (!ms) f(); else timers.push(setTimeout(f, ms)); }
-    lit([]); stepOn(0);
-    at(gap, function () { lit(d.hits.slice(0, 5)); });
-    at(gap * 2, function () { stepOn(1); lit(d.hits.slice(0, 5), d.cite); });
-    at(gap * 3, function () { stepOn(2); p.className = 'a-text'; p.textContent = d.a; });
+    st.textContent = 'Searching the transcript';
+    at(gap, function () { st.textContent = 'Keeping the best five passages'; lit(d.hits.slice(0, 5)); });
+    at(gap * 2, function () { st.textContent = 'Writing the answer'; lit(d.hits.slice(0, 5), d.cite); });
+    at(gap * 3, function () { ans.textContent = d.a; st.textContent = 'Checking the quote'; });
     at(gap * 4, function () {
-      stepOn(3);
       if (d.cite > -1) {
+        var tt = T[d.cite];
+        st.textContent = 'answerable: true · 1 citation';
         lit([d.cite], d.cite);
         var c = document.createElement('button'); c.type = 'button'; c.className = 'chip';
-        var tt = T[d.cite], dot = document.createElement('i'); dot.style.background = COL[tt[2]];
+        var dot = document.createElement('i'); dot.style.background = COL[tt[2]];
         c.append(dot, document.createTextNode(SP[tt[2]] + ' · ' + fmt(tt[0])));
         c.setAttribute('aria-label', 'Cited: ' + SP[tt[2]] + ' at ' + fmt(tt[0]) + '. Jump to it');
         c.addEventListener('click', function () { seek(tt[0]); setPlay(true); });
-        ans.appendChild(c);
-      } else {
-        lit([]);
-        var n2 = document.createElement('p'); n2.className = 'cap'; n2.textContent = 'No passage supports an answer, so none is cited.'; ans.appendChild(n2);
-      }
+        var qt = document.createElement('p'); qt.className = 'aq-quote'; qt.textContent = '“' + tt[3] + '”';
+        cite.append(c, qt);
+      } else { lit([]); st.textContent = 'answerable: false · no citation'; }
     });
   }
   Q.forEach(function (d, k) {
@@ -108,6 +91,6 @@
   });
   render();
   var auto = false;
-  APP.onView('audio-qa', function (on) { if (on && !auto) { auto = true; setTimeout(function () { ask(0); }, APP.reduced ? 0 : 900); } });
+  APP.onStep('s-demo', function (stp) { if (stp.parentNode.id === 'audio-qa' && !auto) { auto = true; setTimeout(function () { ask(0); }, APP.reduced ? 0 : 900); } });
   window.__aqAsk = ask;
 })();

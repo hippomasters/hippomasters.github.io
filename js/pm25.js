@@ -39,25 +39,26 @@
   function pick(i) { sel = i; readout(); }
 
   function chart(city) {
+    var HIST = 14;
     var svg = $('#air-svg'); svg.innerHTML = '';
-    var first = F[0].Date, last = F[F.length - 1].Date, start = addDays(first, -28), slots = 28 + F.length;
+    var first = F[0].Date, last = F[F.length - 1].Date, start = addDays(first, -HIST), slots = HIST + F.length;
     var ml = 18, mr = 112, mt = 22, mb = 50, W = 1000, H = 380, pw = W - ml - mr, ph = H - mt - mb;
-    var s1 = pw / (28 + F.length * 2.4), s2 = s1 * 2.4, sw = s1;
+    var s1 = pw / (HIST + F.length * 2.4), s2 = s1 * 2.4, sw = s1;
     var vals = city.filter(function (r) { return r.Date >= start && r.Date <= last; }).map(function (r) { return +r.PM25; });
     var ymax = Math.max.apply(null, vals.concat(F.map(function (f) { return +f.High90; }), [260]));
     ymax = Math.ceil(ymax / 50) * 50;
     function Y(v) { return mt + ph - Math.min(v, ymax) / ymax * ph; }
-    function X(i) { return i <= 28 ? ml + i * s1 : ml + 28 * s1 + (i - 28) * s2; }
+    function X(i) { return i <= HIST ? ml + i * s1 : ml + HIST * s1 + (i - HIST) * s2; }
     // category bands
     var lo = 0;
     CATS.forEach(function (c) {
       var hi = Math.min(c.max, ymax); if (lo >= ymax) return;
       el('rect', { x: ml, y: Y(hi), width: pw, height: Y(lo) - Y(hi), fill: c.c, opacity: .09 }, svg);
-      var t = el('text', { x: W - mr + 36, y: (Y(hi) + Y(lo)) / 2 + 4 }, svg); t.textContent = c.n; t.style.fill = c.c;
+      var t = el('text', { x: W - mr + 12, y: (Y(hi) + Y(lo)) / 2 + 4 }, svg); t.textContent = c.n; t.style.fill = c.c;
       lo = hi;
     });
     [30, 60, 90, 120, 250].forEach(function (v) {
-      if (v < ymax) { el('line', { x1: ml, x2: ml + pw, y1: Y(v), y2: Y(v), 'class': 'grid' }, svg); var tk = el('text', { x: ml + pw + 6, y: Y(v) + 4 }, svg); tk.textContent = v; tk.style.cssText = 'fill:#f1f4f6;font-size:11px;font-variant-numeric:tabular-nums'; }
+      if (v < ymax) { el('line', { x1: ml, x2: ml + pw, y1: Y(v), y2: Y(v), 'class': 'grid' }, svg); }
     });
     // actual bars
     var n = 0;
@@ -69,16 +70,16 @@
       r.style.setProperty('--i', n++); r.appendChild(Object.assign(document.createElementNS(NS, 'title'), { textContent: dlabel(d) + ': ' + Math.round(v) + ' µg/m³ recorded' }));
     }
     // forecast divider
-    var fx = X(28);
+    var fx = X(HIST);
     el('line', { x1: fx, x2: fx, y1: mt - 6, y2: mt + ph + 8, stroke: '#f1f4f6', 'stroke-width': 1, 'stroke-dasharray': '3 4', opacity: .6 }, svg);
     var t1 = el('text', { x: fx - 8, y: 12, 'text-anchor': 'end' }, svg); t1.textContent = 'Recorded'; 
     var t2 = el('text', { x: fx + 8, y: 12 }, svg); t2.textContent = 'Forecast'; t2.style.fill = '#f1f4f6'; t2.style.fontWeight = 600;
     // axis labels
-    for (var k = 0; k < 28; k += 7) { var tl = el('text', { x: X(k) + s1 / 2, y: H - 10, 'text-anchor': 'middle' }, svg); tl.textContent = dlabel(addDays(start, k)); }
+    for (var k = 0; k < HIST; k += 7) { var tl = el('text', { x: X(k) + s1 / 2, y: H - 10, 'text-anchor': 'middle' }, svg); tl.textContent = dlabel(addDays(start, k)); }
     // forecast days
     groups = [];
     F.forEach(function (f, j) {
-      var i = 28 + j, c = cat(+f.PM25), g = el('g', { 'class': 'fday', tabindex: 0, role: 'button', 'aria-label': f.DayLabel + ', ' + f.PM25 + ' micrograms per cubic metre, ' + c.n + ', likely range ' + f.Low90 + ' to ' + f.High90 }, svg);
+      var i = HIST + j, c = cat(+f.PM25), g = el('g', { 'class': 'fday', tabindex: 0, role: 'button', 'aria-label': f.DayLabel + ', ' + f.PM25 + ' micrograms per cubic metre, ' + c.n + ', likely range ' + f.Low90 + ' to ' + f.High90 }, svg);
       el('rect', { 'class': 'hit', x: X(i), y: mt - 4, width: s2, height: ph + 8, rx: 6, fill: 'transparent' }, g);
       el('rect', { x: X(i) + s2 * .12, y: Y(+f.High90), width: s2 * .46, height: Y(+f.Low90) - Y(+f.High90), rx: 5, fill: c.c, 'fill-opacity': .18, stroke: c.c, 'stroke-width': 1.2, 'class': 'band' }, g);
       el('circle', { cx: X(i) + s2 * .35, cy: Y(+f.PM25), r: 7, fill: c.c, stroke: '#0b0f13', 'stroke-width': 2.5 }, g);
@@ -119,7 +120,7 @@
   load().then(function (res) {
     F = parse(res.t[0]); var city = parse(res.t[1]), st = parse(res.t[2]);
     city.forEach(function (r) { act[r.Date] = +r.PM25; });
-    chart(city); days(); map(st); pick(0); var cs = document.getElementById('chart-scroll'); cs.scrollLeft = cs.scrollWidth;
+    chart(city); map(st); pick(0); var cs = document.getElementById('chart-scroll'); cs.scrollLeft = cs.scrollWidth;
     var live = $('#air-live'); live.classList.toggle('saved', !res.live);
     $('#air-stamp').textContent = (res.live ? 'Live data. ' : '') + 'Forecast made ' + F[0].Issued + ', using readings up to ' + dlabel(F[0].DataUntil);
     if (!window.__airDone) window.__airDone = res.live ? 'live' : 'saved';
