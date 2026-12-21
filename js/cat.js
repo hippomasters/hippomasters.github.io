@@ -59,7 +59,7 @@
   var S = { x: innerWidth - 200, y: 0, vx: 0, dir: 1, mode: 'sit', since: 0, target: null, perch: null, jump: null, lastAct: performance.now(), mx: -1, my: -1, mt: 0, petUntil: 0, nextWander: 0 };
   var perches = APP.$$('[data-perch]');
   function dims() { var m = innerWidth < 700; return { W: m ? 64 : 96, H: m ? 48 : 72, sp: m ? 60 : 80 }; }
-  function floorY() { var d = dims(); return innerHeight - d.H + 2; }
+  function floorY() { var d = dims(); return innerHeight - d.H - 8; }
   function pickPerch() { return null; } // the cat stays on the floor, bottom-right, clear of content
   function pickPerchUnused() {
     var d = dims(), best = null, bd = 1e9;
