@@ -35,5 +35,5 @@ window.ASK_SAMPLES = [
   'What did you do to compress the document model?',
   'How accurate is the Delhi forecast?',
   'What stack do you use?',
-  'What is your favourite colour?'
+  'What is your favourite film?'
 ];

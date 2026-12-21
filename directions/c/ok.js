@@ -29,6 +29,7 @@
     if (z === 3) top.setAttribute('style', 'fill:#3a4a52');
     g.setAttribute('tabindex', -1); caps.push({ g: g, led: led, led2: led2, z: z, k: g.getAttribute('data-k') });
     g.addEventListener('pointerdown', function () { g.classList.add('press'); Snd.play('key'); setTimeout(function () { g.classList.remove('press'); }, 110); selectZone(z); });
+    g.addEventListener('click', function () { selectZone(z); g.classList.add('press'); setTimeout(function () { g.classList.remove('press'); }, 110); });
   }
   R.forEach(function (row, ri) { var x = 0; row.forEach(function (k) { var lab = Array.isArray(k) ? k[0] : k, w = Array.isArray(k) ? k[1] : 1; key(lab, x, ri, w, 1, zoneOf(lab, x + w / 2), false); x += w; }); });
   var nx = 15.7; NP.forEach(function (row, ri) { var x = 0; row.forEach(function (k) { key(k[0], nx + x, ri + 1, k[1], k[2], 0, true); x += k[1]; }); });

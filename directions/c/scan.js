@@ -51,7 +51,8 @@
     if (drag == null) return; var a = Math.max(-75, Math.min(75, ang(e))); if (Math.abs(a - drag) > 3) moved = true;
     knob.style.transform = 'rotate(' + a + 'deg)'; var i = a < -30 ? 0 : a > 30 ? 2 : 1; if (i !== sel) setSel(i, true);
   });
-  function end() { if (drag == null) return; var was = moved; drag = null; dial.classList.remove('drag'); knob.style.transform = 'rotate(' + ANG[sel] + 'deg)'; if (!was) setSel((sel + 1) % 3, true); }
+  function end() { if (drag == null) return; drag = null; dial.classList.remove('drag'); knob.style.transform = 'rotate(' + ANG[sel] + 'deg)'; }
+  dial.addEventListener('click', function () { if (moved) { moved = false; return; } setSel((sel + 1) % 3, true); });
   dial.addEventListener('pointerup', end); dial.addEventListener('pointercancel', end);
 
   /* scan */
@@ -63,20 +64,20 @@
   }
   function reset() { TO.forEach(clearTimeout); TO = []; regEls.forEach(function (o) { o.rect.classList.remove('read'); o.tx.classList.remove('read'); o.bg.classList.remove('read'); }); }
   function scan() {
-    if (scanning) return; scanning = true; reset(); go.disabled = true; body.classList.add('open'); lid.setAttribute('aria-pressed', 'true'); mdText();
+    if (scanning) return; scanning = true; reset(); go.disabled = true; var wasOpen = body.classList.contains('open'); body.classList.add('open'); lid.setAttribute('aria-pressed', 'true'); mdText();
     var gh = glass.clientHeight, top = 12, bot = gh - 26, dur = C.reduced ? 1200 : 3000, st = performance.now(), nxt = 0, busy = false, q = [];
     bar.style.opacity = 1; Snd.sweep(dur / 1000);
-    (function step(now) {
+    (function step() { var now = performance.now();
       var p = Math.min(1, (now - st) / dur), y = top + (bot - top) * p; bar.style.transform = 'translateY(' + y + 'px)';
       var py = (y - 12) / (glass.clientHeight - 24) * 380;
       while (nxt < regEls.length && py > regEls[nxt].r.y + regEls[nxt].r.h / 2) { var o = regEls[nxt++]; o.rect.classList.add('read'); tag(o); o.tx.classList.add('read'); o.bg.classList.add('read'); Snd.play('pop'); q.push(o.r.md + '\n\n'); flush(); }
-      if (p < 1) requestAnimationFrame(step); else { bar.style.opacity = 0; bar.style.transform = 'translateY(0)'; finish(); }
-    })(st);
+      if (p < 1) setTimeout(step, 30); else { bar.style.opacity = 0; bar.style.transform = 'translateY(0)'; finish(); }
+    })();
     function flush() { if (busy || !q.length) return; busy = true; typeInto(q.shift(), function () { busy = false; flush(); }); }
-    function finish() { (function w() { if (busy || q.length) { TO.push(setTimeout(w, 60)); return; } scanning = false; go.disabled = false; body.classList.remove('open'); lid.setAttribute('aria-pressed', 'false'); Snd.play('ok'); })(); }
+    function finish() { (function w() { if (busy || q.length) { TO.push(setTimeout(w, 60)); return; } scanning = false; go.disabled = false; if (!wasOpen) { body.classList.remove('open'); lid.setAttribute('aria-pressed', 'false'); } Snd.play('ok'); })(); }
   }
   go.addEventListener('click', function () { Snd.play('clunk'); scan(); });
-  lid.addEventListener('click', function () { if (scanning) return; var o = lid.getAttribute('aria-pressed') !== 'true'; lid.setAttribute('aria-pressed', String(o)); body.classList.toggle('open', o); Snd.play(o ? 'clunk' : 'detent'); });
+  lid.addEventListener('click', function () { var o = lid.getAttribute('aria-pressed') !== 'true'; lid.setAttribute('aria-pressed', String(o)); body.classList.toggle('open', o); Snd.play(o ? 'clunk' : 'detent'); });
   md.textContent = '(Press Scan page. The page on the glass is read into Markdown here.)';
   setSel(0, 'init');
   var seen = false; new IntersectionObserver(function (en) { if (en[0].isIntersecting && !seen) { seen = true; setTimeout(scan, 500); } }, { threshold: .6 }).observe(body);

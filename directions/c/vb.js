@@ -31,10 +31,11 @@
   [['#vb-shuf', 'shuf'], ['#vb-rep', 'rep']].forEach(function (x) { $(x[0]).addEventListener('click', function (e) { S[x[1]] = !S[x[1]]; e.currentTarget.setAttribute('aria-pressed', String(S[x[1]])); Snd.play('detent'); }); });
   $('#vb-heart').addEventListener('click', function (e) { var b = e.currentTarget, on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? 'Liked' : 'Not liked'); Snd.play('pop'); });
   function seekTo(e) { var r = seek.getBoundingClientRect(); S.p = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * TR[S.i].len; paint(); }
-  var sd = false; seek.addEventListener('pointerdown', function (e) { sd = true; seek.setPointerCapture(e.pointerId); seekTo(e); Snd.play('detent'); }); seek.addEventListener('pointermove', function (e) { if (sd) seekTo(e); }); seek.addEventListener('pointerup', function () { sd = false; });
+  var sd = false, lp = 0; seek.addEventListener('pointerdown', function (e) { sd = true; lp = performance.now(); seek.setPointerCapture(e.pointerId); seekTo(e); Snd.play('detent'); }); seek.addEventListener('pointermove', function (e) { if (sd) seekTo(e); }); seek.addEventListener('pointerup', function () { sd = false; });
+  seek.addEventListener('click', function (e) { if (performance.now() - lp > 500) { seekTo(e); Snd.play('detent'); } });
   seek.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 5 : e.key === 'ArrowLeft' ? -5 : 0; if (d) { e.preventDefault(); S.p = Math.max(0, Math.min(TR[S.i].len, S.p + d)); paint(); } });
   function paint() { var L = TR[S.i].len; prog.style.width = (S.p / L * 100) + '%'; $('#vb-tc').textContent = mmss(S.p); $('.vp-time span:last-child').textContent = mmss(L); seek.setAttribute('aria-valuenow', Math.floor(S.p)); }
-  var last = performance.now(); (function loop(now) { if (S.playing && !panel.hidden) { S.p += (now - last) / 1000; if (S.p >= TR[S.i].len) { if (S.rep) S.p = 0; else loadTrack(S.shuf ? Math.floor(Math.random() * TR.length) : S.i + 1, true); } paint(); } last = now; requestAnimationFrame(loop); })(last);
+  var last = performance.now(); (function loop() { var now = performance.now(); if (S.playing && !panel.hidden) { S.p += (now - last) / 1000; if (S.p >= TR[S.i].len) { if (S.rep) S.p = 0; else loadTrack(S.shuf ? Math.floor(Math.random() * TR.length) : S.i + 1, true); } paint(); } last = now; setTimeout(loop, 100); })(last);
 
   function renderList() {
     list.textContent = ''; var v = S.view;

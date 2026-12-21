@@ -3,7 +3,7 @@
   var $ = C.$, $$ = C.$$, el = C.el, A = D.AQ, T = A.T, DUR = A.DUR, NS = 'http://www.w3.org/2000/svg';
   var AD = [2.55, 3.5, 3.9, 2.36, 2.6, 4.18, 2.65, 2.29, 2.25, 1.55]; // seconds of speech per line, measured from the files
   var cass = $('.cass'), wave = $('#wave'), head, status = $('#rc-status'), pbtn = $('#k-play');
-  var S = { t: 0, playing: false, li: 0, t0: 0, off: 0, vol: .7, audios: {}, busy: false };
+  var S = window.__rec = { t: 0, playing: false, li: 0, t0: 0, off: 0, vol: .7, audios: {}, busy: false };
   function mk(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
   function lineAt(t) { for (var i = 0; i < T.length; i++) if (t <= T[i][1]) return i; return T.length - 1; }
   function X(t) { return t / DUR * 960; }
@@ -68,7 +68,7 @@
     pbtn.querySelector('use').setAttribute('href', '#i-play'); pbtn.lastElementChild.textContent = 'Play'; if (!S.busy) reels('off'); status.textContent = 'Paused at ' + D.fmt(S.t) + '.';
   }
   pbtn.addEventListener('click', function () { Snd.play('clunk'); if (S.playing) pause(); else play(); });
-  function shift(d, id) { Snd.play('clunk'); var was = S.playing; if (was) stopAudio(); reels('fast'); jump(S.t + d, true); setTimeout(function () { if (!S.busy) reels(was || S.playing ? 'run' : 'off'); if (was && S.playing) startLine(S.li, S.off); }, 420); }
+  function shift(d) { Snd.play('clunk'); var was = S.playing; if (was) stopAudio(); reels('fast'); jump(S.t + d, true); status.textContent = (d > 0 ? 'Forward ' : 'Back ') + Math.abs(d) + ' seconds, now at ' + D.fmt(S.t) + '.'; setTimeout(function () { if (!S.busy) reels(was || S.playing ? 'run' : 'off'); if (was && S.playing) startLine(S.li, S.off); }, 420); }
   $('#k-rew').addEventListener('click', function () { shift(-30); });
   $('#k-ff').addEventListener('click', function () { shift(30); });
   $('#k-stop').addEventListener('click', function () { Snd.play('clunk'); pause(); jump(0, true); status.textContent = 'Stopped and rewound.'; });
@@ -78,7 +78,8 @@
   Snd.onChange(function (on) { if (!S.playing) return; if (on) startLine(S.li, (performance.now() - S.t0) / 1000); else stopAudio(); });
 
   var needle = $('#needle'), lastNeedle = 0;
-  (function frame(now) {
+  function frame() {
+    var now = performance.now();
     if (S.playing) {
       var e = (now - S.t0) / 1000;
       if (e >= AD[S.li]) { if (S.li >= T.length - 1) { S.t = DUR; pause(); show(); status.textContent = 'End of the recording.'; } else { startLine(S.li + 1, 0); S.t = T[S.li][0]; } }
@@ -86,8 +87,8 @@
       show();
     }
     if (now - lastNeedle > 70) { lastNeedle = now; var lv = S.playing ? .25 + .6 * Math.abs(Math.sin(now / 130 + S.li)) * (.6 + .4 * Math.random()) : 0; needle.setAttribute('transform', 'rotate(' + (-38 + lv * 76).toFixed(1) + ' 60 60)'); }
-    requestAnimationFrame(frame);
-  })(performance.now());
+  }
+  setInterval(frame, 40);
 
   /* questions and the receipt */
   var stk = $('#stk'), rcp = $('#rcp'), led = $('#p-led'), qb = [];
@@ -98,7 +99,7 @@
   var TO = [];
   function later(f, ms) { TO.push(setTimeout(f, C.reduced ? Math.min(ms, 200) : ms)); }
   function ask(k) {
-    if (S.busy) return; S.busy = true; TO.forEach(clearTimeout); TO = []; pause(); var q = A.Q[k];
+    S.busy = true; var my = S.askId = (S.askId || 0) + 1; TO.forEach(clearTimeout); TO = []; pause(); reels('off'); var q = A.Q[k];
     qb.forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === k)); }); Snd.play('clunk');
     flags.textContent = ''; citeBox.setAttribute('visibility', 'hidden'); logB.forEach(function (b) { b.classList.remove('cited'); });
     rcp.className = 'receipt'; rcp.textContent = ''; rcp.appendChild(el('p', 'r-idle', 'Searching the recording…')); led.classList.add('on');
@@ -115,7 +116,7 @@
     later(function () { // LLM answer, citation check, tape seeks to the cited passage
       var tgt = q.cite >= 0 ? T[q.cite][0] : S.t; status.textContent = q.cite >= 0 ? 'Answer written. Winding the tape to the cited passage.' : 'The passages do not support an answer.';
       reels('fast'); var from = S.t, st = performance.now(), dur = q.cite >= 0 ? 1000 : 600;
-      (function step(now) { var p = Math.min(1, (now - st) / dur); S.t = from + (tgt - from) * (1 - Math.pow(1 - p, 3)); show(); if (p < 1) requestAnimationFrame(step); else { jump(tgt); reels('off'); } })(performance.now());
+      (function step() { if (my !== S.askId) return; var now = performance.now(), p = Math.min(1, (now - st) / dur); S.t = from + (tgt - from) * (1 - Math.pow(1 - p, 3)); show(); if (p < 1) setTimeout(step, 30); else { jump(tgt); reels('off'); } })(performance.now());
       if (q.cite >= 0) { var l = T[q.cite]; citeBox.setAttribute('x', X(l[0])); citeBox.setAttribute('width', X(l[1]) - X(l[0])); citeBox.setAttribute('y', l[2] * LH + 1); citeBox.setAttribute('height', LH - 4); citeBox.setAttribute('visibility', 'visible'); logB[q.cite].classList.add('cited'); }
     }, 1500);
     later(function () { printReceipt(q); }, 2700);
