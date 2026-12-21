@@ -58,8 +58,15 @@
   // ---- behaviour ----
   var S = { x: innerWidth - 200, y: 0, vx: 0, dir: 1, mode: 'sit', since: 0, target: null, perch: null, jump: null, lastAct: performance.now(), mx: -1, my: -1, mt: 0, petUntil: 0, nextWander: 0 };
   var perches = APP.$$('[data-perch]');
-  function dims() { var m = innerWidth < 700; return { W: m ? 64 : 96, H: m ? 48 : 72, sp: m ? 60 : 80 }; }
-  function floorY() { var d = dims(); return innerHeight - d.H - 8; }
+  /* the cat lives on the header bar, in the gap between the name and the links, so it is never over text */
+  var bar = document.getElementById('top-bar'), brand = APP.$('.brand'), navEl = APP.$('#top-nav'), tools = APP.$('.tools');
+  function dims() { var m = innerWidth < 760; return { W: m ? 48 : 64, H: m ? 36 : 48, sp: m ? 40 : 60 }; }
+  function floorY() { var d = dims(); return bar.getBoundingClientRect().bottom - d.H + 1; }
+  function gap() {
+    var d = dims(), a = brand.getBoundingClientRect().right + 14, nv = navEl.getBoundingClientRect(), tl = tools.getBoundingClientRect();
+    var b = (nv.width > 0 ? nv.left : tl.left) - d.W - 14;
+    if (b < a) b = a; return [a, b];
+  }
   function pickPerch() { return null; } // the cat stays on the floor, bottom-right, clear of content
   function pickPerchUnused() {
     var d = dims(), best = null, bd = 1e9;
@@ -72,7 +79,7 @@
   }
   function range(p) {
     var d = dims();
-    if (!p) return [Math.max(8, innerWidth * (innerWidth > 700 ? 0.78 : 0.55)), innerWidth - d.W - 8]; // floor: bottom-right corner, clear of text
+    if (!p) return gap();
     var r = p.getBoundingClientRect(), l = r.left + 8;
     if (innerWidth > 1000 && !p.classList.contains('lattice')) l = r.left + r.width * 0.55; // keep clear of the left-hand text
     return [Math.max(8, l), Math.min(innerWidth - d.W - 8, r.right - d.W - 8)];
@@ -154,6 +161,6 @@
   function setCat(on) { document.body.classList.toggle('nocat', !on); btn.setAttribute('aria-pressed', String(on)); btn.classList.toggle('off', !on); try { localStorage.setItem('cat', on ? '1' : '0'); } catch (e) {} }
   btn.addEventListener('click', function () { setCat(document.body.classList.contains('nocat')); });
   try { if (localStorage.getItem('cat') === '0') setCat(false); } catch (e) {}
-  S.x = innerWidth - dims().W - 24; S.y = floorY();
+  S.x = gap()[0] + 20; S.y = floorY();
   requestAnimationFrame(tick);
 })();

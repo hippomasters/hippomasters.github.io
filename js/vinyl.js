@@ -92,13 +92,13 @@
     if (tab === 'lib') {
       LIB[pill].forEach(function (x, k) { list.appendChild(row(x.n, x.s, x.th, k === selLib, function () { selLib = k; playTrack(x.tr); }, true)); });
     } else if (tab === 'queue') {
-      for (var k = 1; k <= 5; k++) { var i = (cur + k) % TR.length, t = TR[i]; list.appendChild(row(t.t, t.a + ' · ' + mmss(t.d), t.th, false, (function (ii) { return function () { playTrack(ii); }; })(i), false)); }
+      for (var k = 1; k <= 5; k++) { var i = (cur + k) % TR.length, t = TR[i]; list.appendChild(row(t.t, t.a + ', ' + mmss(t.d), t.th, false, (function (ii) { return function () { playTrack(ii); }; })(i), false)); }
     } else {
       var q = query.trim().toLowerCase();
       if (!q) { list.appendChild(empty('Search songs, artists and albums.')); return; }
       var res = TR.map(function (t, i) { return i; }).filter(function (i) { var t = TR[i]; return (t.t + ' ' + t.a + ' ' + t.al).toLowerCase().indexOf(q) > -1; });
       if (!res.length) list.appendChild(empty('No results for “' + query.trim() + '”.'));
-      res.forEach(function (i) { var t = TR[i]; list.appendChild(row(t.t, t.a + ' · ' + t.al, t.th, i === cur, function () { playTrack(i); }, false)); });
+      res.forEach(function (i) { var t = TR[i]; list.appendChild(row(t.t, t.a + ', ' + t.al, t.th, i === cur, function () { playTrack(i); }, false)); });
     }
   }
   APP.$$('.vp-tabs [data-tab]').forEach(function (b) { b.addEventListener('click', function () {

@@ -19,9 +19,10 @@
     } catch (e) { ctx = null; }
     return ctx;
   }
+  function resume() { try { var p = ctx.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
   function unlock() {
     unlocked = true;
-    if (ensure() && ctx.state === 'suspended') { try { ctx.resume(); } catch (e) {} }
+    if (ensure() && ctx.state === 'suspended') resume();
     ['pointerdown', 'keydown', 'touchstart'].forEach(function (t) { removeEventListener(t, unlock, true); });
   }
   ['pointerdown', 'keydown', 'touchstart'].forEach(function (t) { addEventListener(t, unlock, { capture: true, passive: true }); });
@@ -61,7 +62,7 @@
     if (!ready() || !S[name]) return false;
     var now = performance.now();
     if (!delay) { if (lastAt[name] && now - lastAt[name] < 22) return false; lastAt[name] = now; }
-    try { if (ctx.state === 'suspended') ctx.resume(); S[name](ctx.currentTime + (delay || 0) + .005); } catch (e) { return false; }
+    try { if (ctx.state === 'suspended') resume(); S[name](ctx.currentTime + (delay || 0) + .005); } catch (e) { return false; }
     return true;
   }
   function crackle(run) {
@@ -91,6 +92,7 @@
   window.SND = {
     play: play, crackle: crackle,
     enabled: function () { return on; },
+    state: function () { return { on: on, unlocked: unlocked, ctx: ctx ? ctx.state : null }; },
     onChange: function (f) { subs.push(f); },
     /* a keyboard-style typing run, for the key zones */
     keys: function (n) { for (var i = 0; i < n; i++) play('key', i * .05); }

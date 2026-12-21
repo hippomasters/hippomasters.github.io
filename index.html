@@ -235,6 +235,7 @@
     <p class="instr">Tap a day to see its likely range.</p>
     <div class="air-chart demo" aria-label="Seven day forecast chart">
       <div class="chart-scroll" id="chart-scroll" tabindex="0"><svg id="air-svg" viewBox="0 0 1000 420" role="img" aria-label="Recent daily PM2.5 for Delhi followed by the 7 day forecast with its likely range"></svg></div>
+      <p class="air-hint">Drag the chart sideways to see the earlier days.</p>
       <div class="air-read" id="air-read" aria-live="polite"></div>
     </div>
   </div></div>
@@ -363,6 +364,7 @@
     <p class="instr">Pick a zone, then a colour.</p>
     <div class="ok demo" aria-label="Interactive demo: a keyboard with four colour zones">
       <div class="kb-wrap"><svg id="ok-kb" viewBox="0 0 1040 348" role="img" aria-label="Keyboard drawn in four colour zones"></svg></div>
+      <p class="air-hint">Drag the keyboard sideways to reach the numpad.</p>
       <div class="ok-ctl">
         <div class="zones" id="ok-zones" role="group" aria-label="Zones in firmware order"></div>
         <div class="swatches" id="ok-sw" role="group" aria-label="Colour for the selected zone"></div>
@@ -441,7 +443,10 @@
 </section>
 
 <footer class="foot">
-  <div class="wrap foot-row"><p class="foot-name">Aditya Gadwal</p><p class="foot-sub">AI/ML engineer, class of 2027</p></div>
+  <div class="wrap foot-row">
+    <p class="foot-name">Aditya Gadwal</p>
+    <div class="foot-side"><p class="foot-sub">AI/ML engineer, class of 2027</p><a class="repo" href="#top">Back to top</a></div>
+  </div>
 </footer>
 
 <canvas id="cat" width="32" height="24" role="button" tabindex="0" aria-label="Pet the cat"></canvas>

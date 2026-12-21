@@ -16,7 +16,7 @@
   function fmt(s) { s = Math.floor(s); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
   function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; }
 
-  var bars = [], hl = [], ph, phTop, lines = [], playedMask;
+  var hl = [], ph, phTop, lines = [], playedMask, cm;
   function build() {
     svg.textContent = '';
     var g = el('g', {});
@@ -28,21 +28,29 @@
       var xs = X0 + x.start / DUR * W, w = (x.end - x.start) / DUR * W;
       hl.push(el('rect', { x: xs - 2, width: w + 4, y: LANE[x.spk] - LH / 2 - 2, height: LH + 4, rx: 5, fill: COL[x.spk], opacity: .1 }, g));
     });
-    var pk = D.peaks, pps = D.pps;
+    // the waveform: real peaks of the audio, one thin line per 12.5 ms, drawn twice (dim, then bright up to the playhead)
+    var pk = D.peaks, pps = D.pps, d = [[], [], []];
     for (var i = 0; i < pk.length; i++) {
       var t = i / pps, k = -1;
       for (var j = 0; j < T.length; j++) if (t >= T[j].start - .02 && t <= T[j].end) { k = j; break; }
       if (k < 0) continue;
-      var h = Math.max(1.6, pk[i] / 100 * (LH - 4)), x = X0 + t / DUR * W;
-      var r = el('rect', { x: x, width: Math.max(.9, W / pk.length - .35), y: LANE[T[k].spk] - h / 2, height: h, rx: .5, fill: COL[T[k].spk] }, g);
-      r.dataset.t = t; bars.push(r);
+      var h = Math.max(.8, Math.pow(pk[i] / 100, .8) * (LH - 3)) / 2, x = (X0 + t / DUR * W).toFixed(2), cy = LANE[T[k].spk];
+      d[T[k].spk].push('M' + x + ' ' + (cy - h).toFixed(1) + 'V' + (cy + h).toFixed(1));
     }
-    // ruler
+    var clipId = 'aq-clip', defs = el('defs', {}, g), cp = el('clipPath', { id: clipId }, defs); playedMask = el('rect', { x: 0, y: 0, width: 0, height: RY }, cp);
+    [0, 1, 2].forEach(function (l) { el('path', { d: d[l].join(''), stroke: COL[l], 'stroke-width': .95, opacity: .4, fill: 'none' }, g); });
+    var bright = el('g', { 'clip-path': 'url(#' + clipId + ')' }, g);
+    [0, 1, 2].forEach(function (l) { el('path', { d: d[l].join(''), stroke: COL[l], 'stroke-width': .95, fill: 'none' }, bright); });
+    cm = el('g', { opacity: 0 }, g);
+    el('line', { x1: 0, x2: 0, y1: 4, y2: RY, stroke: 'var(--acc)', 'stroke-width': 1.6, 'stroke-dasharray': '3 3' }, cm);
+    el('rect', { x: -2, y: 0, width: 22, height: 14, rx: 3, fill: 'var(--acc)' }, cm);
+    var cmt = el('text', { x: 9, y: 10.5, 'text-anchor': 'middle' }, cm); cmt.textContent = '[1]'; cmt.style.cssText = 'fill:var(--on-acc);font-size:10px;font-weight:700';
+    // ruler: a tick every second, a label every five and at the end
     el('line', { x1: X0, x2: X0 + W, y1: RY, y2: RY, stroke: 'var(--line2)', 'stroke-width': 1 });
     for (var s = 0; s <= Math.floor(DUR); s++) {
-      var xx = X0 + s / DUR * W, major = s % 5 === 0;
-      el('line', { x1: xx, x2: xx, y1: RY, y2: RY + (major ? 8 : 4), stroke: 'var(--line2)', 'stroke-width': 1 });
-      if (major) { var tx = el('text', { x: xx, y: RY + 22, 'text-anchor': 'middle' }); tx.textContent = fmt(s); }
+      var xx = X0 + s / DUR * W, major = s % 5 === 0, last = s === Math.floor(DUR) && s % 5 > 2;
+      el('line', { x1: xx, x2: xx, y1: RY, y2: RY + (major || last ? 8 : 4), stroke: 'var(--line2)', 'stroke-width': 1 });
+      if (major || last) { var tx = el('text', { x: xx, y: RY + 22, 'text-anchor': last ? 'end' : 'middle' }); tx.textContent = fmt(s); }
     }
     ph = el('line', { y1: 8, y2: RY, stroke: 'var(--t1)', 'stroke-width': 1.6 });
     phTop = el('path', { d: 'M-6 0h12l-6 9z', fill: 'var(--t1)' });
@@ -64,7 +72,7 @@
   function render() {
     var x = X0 + pos / DUR * W; ph.setAttribute('x1', x); ph.setAttribute('x2', x); phTop.setAttribute('transform', 'translate(' + x + ' 0)');
     $('#aq-clock').textContent = fmt(pos) + ' of ' + fmt(DUR);
-    for (var i = 0; i < bars.length; i++) bars[i].setAttribute('opacity', +bars[i].dataset.t <= pos ? 1 : .42);
+    playedMask.setAttribute('width', x);
     var c = -1; for (var j = 0; j < T.length; j++) if (pos >= T[j].start && pos < T[j].end + .3) c = j;
     if (c !== curLine) {
       if (curLine > -1) lines[curLine].classList.remove('now');
@@ -108,6 +116,7 @@
   function lit(ids, strong, cited) {
     hl.forEach(function (r, k) { r.setAttribute('opacity', ids.indexOf(k) > -1 ? (k === strong ? .34 : .18) : .08); });
     lines.forEach(function (l, k) { l.classList.toggle('cited', cited === k); });
+    if (cited > -1) { cm.setAttribute('transform', 'translate(' + (X0 + T[cited].start / DUR * W) + ' 0)'); cm.setAttribute('opacity', 1); } else cm.setAttribute('opacity', 0);
   }
   function ask(n) {
     timers.forEach(clearTimeout); timers = [];

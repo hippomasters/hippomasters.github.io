@@ -42,11 +42,11 @@
   function chart(city) {
     var HIST = 30, svg = $('#air-svg'); svg.innerHTML = '';
     var first = F[0].Date, last = F[F.length - 1].Date, start = addDays(first, -HIST), slots = HIST + F.length;
-    var ml = 58, mr = 120, mt = 44, mb = 62, W = 1000, H = 420, pw = W - ml - mr, ph = H - mt - mb, sw = pw / slots;
+    var ml = 58, mr = 120, mt = 44, mb = 62, W = 1000, H = 420, pw = W - ml - mr, ph = H - mt - mb, sw = pw * .58 / HIST, sf = pw * .42 / F.length;
     var vals = city.filter(function (r) { return r.Date >= start && r.Date <= last; }).map(function (r) { return +r.PM25; });
     var ymax = Math.ceil(Math.max.apply(null, vals.concat(F.map(function (f) { return +f.High90; }), [260])) / 50) * 50;
     function Y(v) { return mt + ph - Math.min(v, ymax) / ymax * ph; }
-    function X(i) { return ml + i * sw; }
+    function X(i) { return i <= HIST ? ml + i * sw : ml + HIST * sw + (i - HIST) * sf; }
     // category bands, labelled at the right
     var lo = 0;
     CATS.forEach(function (c) {
@@ -67,9 +67,9 @@
     var n = 0, anyAfter = false;
     for (var i = 0; i < slots; i++) {
       var d = addDays(start, i), a = act[d]; if (a == null) continue;
-      var c = cat(a), isF = d >= first, bw = isF ? sw * .24 : sw * .62;
+      var c = cat(a), isF = d >= first, bw = isF ? sf * .16 : sw * .62;
       if (isF) anyAfter = true;
-      var r = el('rect', { x: isF ? X(i) + sw * .72 : X(i) + (sw - bw) / 2, y: Y(a), width: bw, height: Y(0) - Y(a), rx: 1.5, opacity: isF ? .95 : .85, 'class': 'bar-a' }, svg);
+      var r = el('rect', { x: isF ? X(i) + sf * .74 : X(i) + (sw - bw) / 2, y: Y(a), width: bw, height: Y(0) - Y(a), rx: 1.5, opacity: isF ? .95 : .85, 'class': 'bar-a' }, svg);
       r.style.fill = c.c; r.style.setProperty('--i', n++);
       var ti = document.createElementNS(NS, 'title'); ti.textContent = dlabel(d) + ': ' + Math.round(a) + ' µg/m³ recorded'; r.appendChild(ti);
     }
@@ -88,13 +88,13 @@
     groups = [];
     F.forEach(function (f, j) {
       var i = HIST + j, c = cat(+f.PM25), g = el('g', { 'class': 'fday', tabindex: 0, role: 'button', 'aria-pressed': 'false', 'aria-label': f.DayLabel + ', ' + f.PM25 + ' micrograms per cubic metre, ' + c.n + ', likely range ' + f.Low90 + ' to ' + f.High90 }, svg);
-      el('rect', { 'class': 'hit', x: X(i) + 1, y: mt - 4, width: sw - 2, height: ph + 8 + 38, rx: 4, fill: 'transparent' }, g);
-      var rb = el('rect', { x: X(i) + sw * .16, y: Y(+f.High90), width: sw * .46, height: Y(+f.Low90) - Y(+f.High90), rx: 4, 'fill-opacity': .22, 'stroke-width': 1.3, 'class': 'band' }, g);
+      el('rect', { 'class': 'hit', x: X(i) + 1, y: mt - 4, width: sf - 2, height: ph + 8 + 38, rx: 4, fill: 'transparent' }, g);
+      var rb = el('rect', { x: X(i) + sf * .16, y: Y(+f.High90), width: sf * .44, height: Y(+f.Low90) - Y(+f.High90), rx: 4, 'fill-opacity': .22, 'stroke-width': 1.3, 'class': 'band' }, g);
       rb.style.fill = c.c; rb.style.stroke = c.c;
-      var dot = el('circle', { cx: X(i) + sw * .39, cy: Y(+f.PM25), r: 6.5, 'stroke-width': 2.5, 'class': 'dot' }, g); dot.style.fill = c.c;
+      var dot = el('circle', { cx: X(i) + sf * .38, cy: Y(+f.PM25), r: 6.5, 'stroke-width': 2.5, 'class': 'dot' }, g); dot.style.fill = c.c;
       var parts = f.DayLabel.split(' ');
-      var l1 = el('text', { x: X(i) + sw / 2, y: Y(0) + 20, 'text-anchor': 'middle', 'class': 'ax' }, g); l1.textContent = parts[0]; l1.style.fontSize = '11px';
-      var l2 = el('text', { x: X(i) + sw / 2, y: Y(0) + 35, 'text-anchor': 'middle' }, g); l2.textContent = parts[1] || ''; l2.style.fontWeight = 700; l2.style.fill = 'var(--t1)';
+      var l1 = el('text', { x: X(i) + sf / 2, y: Y(0) + 20, 'text-anchor': 'middle', 'class': 'ax' }, g); l1.textContent = parts[0]; l1.style.fontSize = '12px';
+      var l2 = el('text', { x: X(i) + sf / 2, y: Y(0) + 36, 'text-anchor': 'middle' }, g); l2.textContent = parts[1] || ''; l2.style.fontWeight = 700; l2.style.fill = 'var(--t1)';
       g.addEventListener('mouseenter', function () { pick(j); }); g.addEventListener('focus', function () { pick(j); }); g.addEventListener('click', function () { pick(j, true); });
       g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(j, true); } });
       groups.push(g);
@@ -126,7 +126,7 @@
     cap.textContent = def;
     st.forEach(function (s) {
       var c = cat(+s.PM25), x = px(+s.Longitude), y = py(+s.Latitude);
-      var ci = el('circle', { 'class': 'st', cx: x, cy: y, r: 10.5, tabindex: 0, role: 'img', 'aria-label': s.Station + ', ' + s.PM25 + ' micrograms per cubic metre, ' + c.n }, svg); ci.style.fill = c.c;
+      var ci = el('circle', { 'class': 'st', cx: x, cy: y, r: 9, tabindex: 0, role: 'img', 'aria-label': s.Station + ', ' + s.PM25 + ' micrograms per cubic metre, ' + c.n }, svg); ci.style.fill = c.c;
       var show = function () { cap.textContent = s.Station + ', ' + s.PM25 + ' µg/m³, ' + c.n; }, hide = function () { cap.textContent = def; };
       ci.addEventListener('mouseenter', show); ci.addEventListener('focus', show); ci.addEventListener('mouseleave', function () { if (!ci.classList.contains('sel')) hide(); }); ci.addEventListener('blur', function () { if (!ci.classList.contains('sel')) hide(); });
       ci.addEventListener('click', function () { var was = ci.classList.contains('sel'); [].forEach.call(svg.querySelectorAll('circle'), function (q) { q.classList.remove('sel'); }); if (window.SND) SND.play('tick'); if (was) { hide(); return; } ci.classList.add('sel'); show(); });
