@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction B · Live system · Aditya Gadwal</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="b.css">
+</head>
+<body>
+<header class="top">
+  <a class="who" href="#top">Aditya Gadwal</a>
+  <span class="tag">AI/ML engineer</span>
+  <nav aria-label="Sections"><a href="#b1">Audio Q&amp;A</a><a href="#b2">Document AI</a><a href="../../">Full site</a></nav>
+  <button class="mt" id="mt" type="button" aria-pressed="false" aria-label="Pause motion" title="Pause motion"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></button>
+</header>
+
+<main id="top">
+<section class="bench" aria-labelledby="hb">
+  <div class="bench-l">
+    <p class="role">LLM and RAG systems, model compression and serving, forecasting.</p>
+    <h1 id="hb">Ask my work.</h1>
+    <p class="sub">This box is a small retrieval system. It searches notes on my five projects in your browser and answers from what it finds, with citations.</p>
+    <form class="q" id="bf" autocomplete="off">
+      <label class="sr" for="bq">Question</label>
+      <input id="bq" type="text" placeholder="How do you stop the model from making things up?" enterkeyhint="send">
+      <button type="submit">Run</button>
+    </form>
+    <div class="samples" id="bs"></div>
+    <ol class="pipe" id="pipe" aria-label="Pipeline">
+      <li><b>Search</b><span>keyword scoring</span></li>
+      <li><b>Rerank</b><span>phrase and project match</span></li>
+      <li><b>Answer</b><span>from the top passages</span></li>
+      <li><b>Check</b><span>every claim has a source</span></li>
+    </ol>
+    <div class="ans" id="ans" aria-live="polite"></div>
+  </div>
+  <aside class="bench-r">
+    <p class="lab">Index <span id="idxn"></span></p>
+    <div class="mem" id="mem" aria-hidden="true"></div>
+    <ol class="rank" id="rank" aria-label="Retrieved passages"></ol>
+    <p class="lab keyl"><i style="--c:#62a8ff"></i>Audio Q&amp;A <i style="--c:#ff8a73"></i>Document AI <i style="--c:#7fd6a6"></i>Delhi <i style="--c:#e9c46a"></i>Vinyl Bar <i style="--c:#c3a6ff"></i>OKeyLitCtl <i style="--c:#8b98a5"></i>About</p>
+  </aside>
+</section>
+
+<section class="insp" id="b1" aria-labelledby="h1">
+  <header class="insp-h"><h2 id="h1">Audio Q&amp;A</h2><p>Ask a meeting recording a question and get the answer, the speaker and the time.</p><p class="built"><b>Built</b>Hybrid retrieval, a reranker, a citation check, a 1,037-question evaluation and CI.</p></header>
+  <div class="insp-g">
+    <div class="panel">
+      <p class="lab">Transcript · passages</p>
+      <ol class="turns" id="turns"></ol>
+    </div>
+    <div class="panel">
+      <p class="lab">Ask</p>
+      <div class="qb" id="qb" role="group" aria-label="Sample questions"></div>
+      <ol class="stages" id="stages"><li>Search</li><li>Rerank</li><li>Answer</li><li>Check</li></ol>
+      <p class="lab">Response</p>
+      <pre class="json" id="json" aria-live="polite"></pre>
+      <p class="kpi"><b>94.7%</b> of 1,037 held-out questions have the right passage in the top five.</p>
+    </div>
+  </div>
+</section>
+
+<section class="insp" id="b2" aria-labelledby="h2">
+  <header class="insp-h"><h2 id="h2">Document AI</h2><p>A model that reads scanned pages into text, tables and formulas, compressed to fit ordinary hardware.</p><p class="built"><b>Built</b>GPTQ quantization, vLLM serving, a full 1,651-page benchmark and public Hugging Face releases.</p></header>
+  <div class="insp-g three">
+    <div class="panel">
+      <p class="lab">Page · detected regions</p>
+      <svg id="pg" viewBox="0 0 300 380" role="group" aria-label="Document page with detected regions"><rect width="300" height="380" rx="4" fill="#0f151b" stroke="#26313c"/><g id="pgr"></g></svg>
+    </div>
+    <div class="panel">
+      <p class="lab">Selected region</p>
+      <pre class="json" id="rj" aria-live="polite"></pre>
+      <p class="lab" style="margin-top:20px">Output</p>
+      <pre class="json" id="ro"></pre>
+    </div>
+    <div class="panel">
+      <p class="lab">Weights stored in</p>
+      <div class="sg" id="sg" role="radiogroup" aria-label="Weights stored in"><button type="button" role="radio" aria-checked="true" data-i="0">16 bit</button><button type="button" role="radio" aria-checked="false" data-i="1">8 bit</button><button type="button" role="radio" aria-checked="false" data-i="2">4 bit</button></div>
+      <canvas id="hist" aria-label="Weight values snapped to the available levels"></canvas>
+      <p class="cap" id="levels"></p>
+      <dl class="ro">
+        <div><dt>Model file</dt><dd><span id="gb">1.92</span> GB <em id="dl"></em></dd></div>
+        <div><dt>Score</dt><dd><span id="ov">96.38</span> / 100</dd></div>
+        <div><dt>Per page</dt><dd><span id="sc">6.39</span> s</dd></div>
+        <div><dt>Pages an hour</dt><dd id="ph">563</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot"><span>Aditya Gadwal</span><a href="../../">Open the full site</a></footer>
+
+<script src="../shared/data.js"></script>
+<script src="../../js/corpus.js"></script>
+<script src="../../js/ask.js"></script>
+<script src="b.js"></script>
+</body>
+</html>

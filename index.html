@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aditya Gadwal · Machine-learning systems that run on local hardware</title>
-<meta name="description" content="Aditya Gadwal builds machine-learning systems that run on local hardware, plus Linux desktop and kernel tools. Five projects with live demos.">
+<title>Aditya Gadwal · AI/ML engineer</title>
+<meta name="description" content="Aditya Gadwal, AI/ML engineer: LLM and RAG systems, model compression and serving, forecasting. Five shipped projects with live demos.">
 <meta name="theme-color" content="#0d1115">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d1115'/%3E%3Crect x='3' y='3' width='4' height='4' fill='%23ffb347'/%3E%3Crect x='9' y='3' width='4' height='4' fill='%23ffb347' opacity='.6'/%3E%3Crect x='3' y='9' width='4' height='4' fill='%23ffb347' opacity='.35'/%3E%3Crect x='9' y='9' width='4' height='4' fill='%23ffb347' opacity='.8'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
@@ -17,23 +17,20 @@
   <nav aria-label="Projects">
     <a href="#audio-qa">Audio Q&amp;A</a>
     <a href="#paddleocr">Document AI</a>
-    <a href="#delhi-pm25">Delhi air</a>
+    <a href="#delhi-pm25">Delhi PM2.5</a>
     <a href="#vinyl-bar">Vinyl Bar</a>
-    <a href="#okeylitctl">Keyboard lights</a>
+    <a href="#okeylitctl">OKeyLitCtl</a>
   </nav>
   <div class="tools">
-    <button class="tool" id="motion-btn" type="button" aria-pressed="false">Pause motion</button>
-    <button class="tool" id="cat-btn" type="button" aria-pressed="true">Cat on</button>
+    <button class="tool" id="motion-btn" type="button" aria-pressed="false" aria-label="Pause motion" title="Pause motion">
+      <svg class="i-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>
+      <svg class="i-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>
+    </button>
+    <button class="tool" id="cat-btn" type="button" aria-pressed="true" aria-label="Cat" title="Cat">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 4l3.5 3h7L19 4v8.5a7 7 0 01-14 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="9.5" cy="12" r="1" fill="currentColor"/><circle cx="14.5" cy="12" r="1" fill="currentColor"/></svg>
+    </button>
   </div>
 </header>
-
-<nav class="dots" aria-label="Project position" id="dots">
-  <a href="#audio-qa" data-t="audio-qa"><span>Audio Q&amp;A</span></a>
-  <a href="#paddleocr" data-t="paddleocr"><span>Document AI</span></a>
-  <a href="#delhi-pm25" data-t="delhi-pm25"><span>Delhi air</span></a>
-  <a href="#vinyl-bar" data-t="vinyl-bar"><span>Vinyl Bar</span></a>
-  <a href="#okeylitctl" data-t="okeylitctl"><span>Keyboard lights</span></a>
-</nav>
 
 <main id="main">
 
@@ -42,17 +39,19 @@
   <div class="wrap hero-in">
     <p class="kicker rv">B.Tech AI &amp; ML · NMIMS MPSTME Shirpur · 2023–2027</p>
     <h1 class="rv"><span>Aditya</span><span>Gadwal</span></h1>
-    <p class="lede rv">I build machine-learning systems that run on your own computer, and tools for the Linux desktop.</p>
+    <p class="role rv">AI/ML engineer. LLM and RAG systems, model compression and serving, forecasting.</p>
+    <p class="lede rv">Shipped: a meeting Q&amp;A system, two compressed document models on Hugging Face, a daily Delhi air forecast, and two Linux tools.</p>
     <div class="actions rv">
       <a class="btn primary" href="#audio-qa">See the work</a>
+      <a class="btn" href="#contact">Contact</a>
     </div>
   </div>
   <nav class="strip wrap rv" aria-label="Five projects">
     <a href="#audio-qa"><span class="glyph g-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>Audio Q&amp;A</b></a>
     <a href="#paddleocr"><span class="glyph g-shrink" aria-hidden="true"><i></i><i></i><i></i></span><b>Document AI</b></a>
-    <a href="#delhi-pm25"><span class="glyph g-air" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>Delhi air</b></a>
+    <a href="#delhi-pm25"><span class="glyph g-air" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>Delhi PM2.5</b></a>
     <a href="#vinyl-bar"><span class="glyph g-vinyl" aria-hidden="true"><i></i></span><b>Vinyl Bar</b></a>
-    <a href="#okeylitctl"><span class="glyph g-keys" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>Keyboard lights</b></a>
+    <a href="#okeylitctl"><span class="glyph g-keys" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>OKeyLitCtl</b></a>
   </nav>
 </section>
 
@@ -86,11 +85,12 @@
     <dl class="big-figs">
       <div><dd>94.7%</dd><dt>of questions have the right passage among the top five found. 1,037 held-out questions over 60 meetings.</dt></div>
       <div><dd>93.3%</dd><dt>of words are credited to the right speaker, against 88.6% for Whisper with pyannote.</dt></div>
-      <div><dd>~26 s</dd><dt>from a new 11–31 minute recording to the first answer, on an RTX 4070 Laptop.</dt></div>
+      <div><dd>26 s</dd><dt>median time from a new 11–31 minute recording to the first answer, on an RTX 4070 Laptop.</dt></div>
     </dl>
   </div></div>
 
   <div class="step s-how"><div class="inner">
+    <p class="built"><b>Built</b>hybrid retrieval, a reranker, a citation check, a 1,037-question evaluation and CI.</p>
     <details class="tech">
       <summary>How it works</summary>
       <ol>
@@ -106,7 +106,7 @@
   "answerable": true
 }</pre>
     </details>
-    <a class="repo" href="https://github.com/hippomasters/audio-qa-app" rel="noopener">Source code on GitHub</a>
+    <a class="repo" href="https://github.com/hippomasters/audio-qa-app" rel="noopener">GitHub repository</a>
   </div></div>
 </section>
 
@@ -160,6 +160,7 @@
   </div></div>
 
   <div class="step s-how"><div class="inner">
+    <p class="built"><b>Built</b>GPTQ quantization, vLLM serving, a full 1,651-page benchmark and public Hugging Face releases.</p>
     <details class="tech">
       <summary>How it works</summary>
       <ol>
@@ -173,7 +174,7 @@
       <p class="sub-scores" id="pd-sub">Scores for text, tables, formulas and reading order:</p>
     </details>
     <div class="links">
-      <a class="repo" href="https://github.com/hippomasters/paddleocr-vl-quantization-capstone" rel="noopener">Source code on GitHub</a>
+      <a class="repo" href="https://github.com/hippomasters/paddleocr-vl-quantization-capstone" rel="noopener">GitHub repository</a>
       <a class="repo" href="https://huggingface.co/adityatrha/PaddleOCR-VL-1.6-GPTQ-W8A16-G128" rel="noopener">8-bit model</a>
       <a class="repo" href="https://huggingface.co/adityatrha/PaddleOCR-VL-1.6-GPTQ-W4A16-G128" rel="noopener">4-bit model</a>
     </div>
@@ -182,7 +183,7 @@
 
 <!-- 03 DELHI PM2.5 -->
 <section class="story" id="delhi-pm25" data-sec="delhi-pm25" aria-labelledby="h-air">
-  <div class="story-tag"><span class="num">03</span><span>Delhi air forecast</span></div>
+  <div class="story-tag"><span class="num">03</span><span>Delhi PM2.5 forecast</span></div>
   <div class="step s-say"><div class="inner">
     <h2 id="h-air">How bad will Delhi's air be this week?</h2>
     <p class="lead">A forecast of the fine particles (PM2.5) that harm lungs, for the next 7 days. It updates every morning from 25 government monitoring stations and the weather forecast.</p>
@@ -224,6 +225,7 @@
   </div></div>
 
   <div class="step s-how"><div class="inner">
+    <p class="built"><b>Built</b>a daily automated data pipeline, a 3-model ensemble, calibrated ranges and a 4-year backtest.</p>
     <details class="tech">
       <summary>How it works</summary>
       <ol>
@@ -233,7 +235,7 @@
         <li><b>Test.</b> Backtested over 2022–2026 on 11,620 forecasts. Typical miss at 1, 3 and 7 days ahead: 17, 21 and 23 µg/m³, against 21, 31 and 37 for “same as today”.</li>
       </ol>
     </details>
-    <a class="repo" href="https://github.com/hippomasters/delhi-pm25-forecast" rel="noopener">Source code on GitHub</a>
+    <a class="repo" href="https://github.com/hippomasters/delhi-pm25-forecast" rel="noopener">GitHub repository</a>
   </div></div>
 </section>
 
@@ -286,12 +288,13 @@
   <div class="step s-proof"><div class="inner">
     <dl class="big-figs">
       <div><dd>1 icon</dd><dt>in the bar opens the whole player.</dt></div>
-      <div><dd>v0.2.0</dd><dt>released, with automated builds for Arch, Debian and Fedora.</dt></div>
-      <div><dd>Unlicense</dd><dt>free for anyone to use and change.</dt></div>
+      <div><dd>v0.2.0</dd><dt>released, with packages built by CI.</dt></div>
+      <div><dd>3 distros</dd><dt>Arch, Debian and Fedora.</dt></div>
     </dl>
   </div></div>
 
   <div class="step s-how"><div class="inner">
+    <p class="built"><b>Built</b>a GTK 4 app, a native Waybar module and CI packages for three distros.</p>
     <details class="tech">
       <summary>How it works</summary>
       <ol>
@@ -301,7 +304,7 @@
         <li><b>Library.</b> The Spotify Web API supplies playlists and search.</li>
       </ol>
     </details>
-    <a class="repo" href="https://github.com/hippomasters/vinyl-bar" rel="noopener">Source code on GitHub</a>
+    <a class="repo" href="https://github.com/hippomasters/vinyl-bar" rel="noopener">GitHub repository</a>
   </div></div>
 </section>
 
@@ -332,7 +335,7 @@
       <ol class="verify" id="ok-verify"><li>Write the colour bytes</li><li>Read them back</li><li>Compare</li></ol>
       <div class="ok-row">
         <span class="status" id="ok-status" aria-live="polite">Read-back matches the colours you chose.</span>
-        <button type="button" class="btn" id="ok-refuse" aria-pressed="false">Show an untested laptop</button>
+        <button type="button" class="btn" id="ok-refuse" aria-pressed="false">Try an unsupported laptop</button>
       </div>
     </div>
   </div></div>
@@ -346,34 +349,60 @@
   </div></div>
 
   <div class="step s-how"><div class="inner">
+    <p class="built"><b>Built</b>a kernel module, a DKMS package, firmware WMI calls and read-back verification.</p>
     <details class="tech">
       <summary>How it works</summary>
       <ol>
-        <li><b>Kernel module.</b> Talks to the laptop firmware through the WMI interface, installed as a DKMS package (GPL-2.0).</li>
+        <li><b>Kernel module.</b> Talks to the laptop firmware through the WMI interface, installed as a DKMS package.</li>
         <li><b>Command line.</b> <code>okeylitctl colors RIGHT,CENTER,LEFT,WASD</code> takes four RRGGBB values in firmware order. <code>okeylitctl status</code> shows the current and startup colours.</li>
         <li><b>Check.</b> Only the colour bytes are written, and they are read back to verify.</li>
       </ol>
     </details>
-    <a class="repo" href="https://github.com/hippomasters/okeylitctl" rel="noopener">Source code on GitHub</a>
+    <a class="repo" href="https://github.com/hippomasters/okeylitctl" rel="noopener">GitHub repository</a>
   </div></div>
 </section>
 </main>
 
-<footer class="foot">
-  <div class="wrap foot-grid">
-    <p class="foot-name">Aditya Gadwal</p>
-    <p class="foot-sub">Machine-learning systems that run on local hardware.</p>
-    <div class="foot-links">
-      <a href="https://github.com/hippomasters" rel="noopener">GitHub</a>
-      <a href="https://huggingface.co/adityatrha" rel="noopener">Hugging Face</a>
+<section class="contact" id="contact" data-sec="contact" aria-labelledby="h-contact">
+  <div class="wrap contact-grid">
+    <div class="contact-main">
+      <h2 id="h-contact">Hiring for AI/ML engineering? The code is public.</h2>
+      <p class="lead">Five projects, each with a repository, a measured result and a working demo above. Ask the page about them, or go straight to the source.</p>
+      <div class="ask" id="ask">
+        <form class="ask-form" id="ask-form" autocomplete="off">
+          <label class="sr" for="ask-q">Ask about my work</label>
+          <input id="ask-q" type="text" placeholder="Ask about my work" enterkeyhint="send">
+          <button class="btn primary" type="submit">Ask</button>
+        </form>
+        <div class="ask-samples" id="ask-samples"></div>
+        <div class="ask-out" id="ask-out" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="contact-side">
+      <ul class="contact-links">
+        <li><a href="https://github.com/hippomasters" rel="noopener"><span>GitHub</span><i>hippomasters</i></a></li>
+        <li><a href="https://huggingface.co/adityatrha" rel="noopener"><span>Hugging Face</span><i>adityatrha</i></a></li>
+        <!-- TODO email: add mailto link here -->
+        <!-- TODO resume: add PDF link here -->
+        <!-- TODO LinkedIn: add profile link here -->
+      </ul>
+      <p class="stack-h">Stack</p>
+      <p class="stack">Python · PyTorch · vLLM · LangChain · Ollama · SQLite and sqlite-vec · LightGBM · GPTQ · Hugging Face · GitHub Actions · GTK 4 · C and the Linux kernel</p>
     </div>
   </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap"><p class="foot-name">Aditya Gadwal</p></div>
 </footer>
 
 <canvas id="cat" width="32" height="24" role="button" tabindex="0" aria-label="Pet the cat"></canvas>
 <div id="hearts" aria-hidden="true"></div>
 
 <script src="js/core.js"></script>
+<script src="js/corpus.js"></script>
+<script src="js/ask.js"></script>
+<script src="js/ask-ui.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/paddle.js"></script>
 <script src="js/pm25.js"></script>

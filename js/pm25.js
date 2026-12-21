@@ -122,7 +122,7 @@
     city.forEach(function (r) { act[r.Date] = +r.PM25; });
     chart(city); map(st); pick(0); var cs = document.getElementById('chart-scroll'); cs.scrollLeft = cs.scrollWidth;
     var live = $('#air-live'); live.classList.toggle('saved', !res.live);
-    $('#air-stamp').textContent = (res.live ? 'Live data. ' : '') + 'Forecast made ' + F[0].Issued + ', using readings up to ' + dlabel(F[0].DataUntil);
+    $('#air-stamp').textContent = 'Forecast made ' + F[0].Issued + (res.live ? ' · updated daily from live data' : '');
     if (!window.__airDone) window.__airDone = res.live ? 'live' : 'saved';
     document.documentElement.setAttribute('data-air', res.live ? 'live' : 'saved');
     if (drawn) $('#air-svg').classList.add('go');

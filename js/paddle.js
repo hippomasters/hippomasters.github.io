@@ -9,7 +9,7 @@
   var R = [
     { x: 16, y: 16, w: 150, h: 26, c: '#2563eb', lines: [[24, 24, 130, 10]], t: '# Document title' },
     { x: 16, y: 54, w: 268, h: 76, c: '#059669', lines: [[24, 64, 252], [24, 80, 244], [24, 96, 252], [24, 112, 160]], t: 'Paragraph text, read line by line.' },
-    { x: 16, y: 142, w: 268, h: 92, c: '#d97706', lines: [], t: '| Item | Amount |\n|------|--------|\n| …    | …      |', table: true },
+    { x: 16, y: 142, w: 268, h: 92, c: '#d97706', lines: [], t: '| Item | Quantity |\n|------|----------|\n| Row 1 |          |\n| Row 2 |          |', table: true },
     { x: 16, y: 246, w: 268, h: 52, c: '#059669', lines: [[24, 256, 252], [24, 272, 230], [24, 288, 120]], t: 'More paragraph text.' },
     { x: 78, y: 312, w: 144, h: 44, c: '#9333ea', lines: [[96, 328, 108]], t: '$$ E = mc^2 $$' }
   ];

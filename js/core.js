@@ -16,7 +16,7 @@
   function apply() {
     document.documentElement.classList.toggle('paused', APP.paused);
     var b = document.getElementById('motion-btn');
-    b.textContent = APP.paused ? 'Resume motion' : 'Pause motion';
+    b.classList.toggle('is-paused', APP.paused); b.setAttribute('aria-label', APP.paused ? 'Resume motion' : 'Pause motion'); b.title = b.getAttribute('aria-label');
     b.setAttribute('aria-pressed', String(APP.paused));
     listeners.forEach(function (f) { f(APP.paused); });
   }

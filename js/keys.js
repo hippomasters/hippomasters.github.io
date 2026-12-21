@@ -76,7 +76,7 @@
   var rb = $('#ok-refuse');
   rb.addEventListener('click', function () {
     refused = !refused; rb.setAttribute('aria-pressed', String(refused));
-    rb.textContent = refused ? 'Back to a supported laptop' : 'Show an untested laptop';
+    rb.textContent = refused ? 'Back to a supported laptop' : 'Try an unsupported laptop';
     render(); verify();
     status.textContent = refused ? 'Refused before writing. This laptop is not on the tested list.' : 'Read-back matches the colours you chose.';
   });

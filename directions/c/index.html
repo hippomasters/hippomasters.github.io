@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction C · Desk · Aditya Gadwal</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="c.css">
+</head>
+<body>
+<header class="top">
+  <a class="who" href="#top">Aditya Gadwal</a>
+  <nav aria-label="Sections"><a href="#c1">Recorder</a><a href="#c2">Scanner</a><a href="../../">Full site</a></nav>
+  <button class="mt press" id="mt" type="button" aria-pressed="false" aria-label="Pause motion" title="Pause motion"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/></svg></button>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="hh">
+  <div class="hero-t">
+    <p class="chip">AI/ML engineer</p>
+    <h1 id="hh">Hi, I'm <span>Aditya</span>.</h1>
+    <p class="big">I build LLM and RAG systems, compress models so they run on ordinary hardware, and forecast things. Pick something off the desk.</p>
+    <p class="small">Shipped: a meeting Q&amp;A system, two compressed document models on Hugging Face, a daily Delhi air forecast, and two Linux tools.</p>
+    <div class="cta"><a class="btn y press" href="https://github.com/hippomasters" rel="noopener">GitHub</a><a class="btn w press" href="https://huggingface.co/adityatrha" rel="noopener">Hugging Face</a></div>
+  </div>
+  <div class="desk" aria-label="Things on the desk">
+    <a class="obj cass" href="#c1" aria-label="Audio Q&amp;A, the meeting recorder">
+      <div class="cassette"><div class="lbl">Audio Q&amp;A</div><div class="win"><i class="reel"></i><i class="reel"></i></div></div>
+      <span class="tag">Meeting recorder</span>
+    </a>
+    <a class="obj scn" href="#c2" aria-label="Document AI, the page scanner">
+      <div class="sheet"><b></b><b></b><b></b><b class="s"></b></div><div class="slot"></div>
+      <span class="tag">Page scanner</span>
+    </a>
+    <div class="obj kbd" aria-label="Keyboard with four colour zones. Press a key to change its colour.">
+      <button type="button" class="k press" data-i="0" aria-label="Right zone, change colour"></button>
+      <button type="button" class="k press" data-i="1" aria-label="Center zone, change colour"></button>
+      <button type="button" class="k press" data-i="2" aria-label="Left zone, change colour"></button>
+      <button type="button" class="k press" data-i="3" aria-label="WASD zone, change colour"></button>
+      <span class="tag">Press the keys</span>
+    </div>
+  </div>
+</section>
+
+<section class="room r1" id="c1" aria-labelledby="h1">
+  <div class="room-h"><h2 id="h1">Meeting recorder</h2><p>Audio Q&amp;A. Ask a recording a question and get the answer, who said it and when. It says so when the recording does not.</p><p class="built"><b>Built</b>Hybrid retrieval, a reranker, a citation check, a 1,037-question evaluation and CI.</p></div>
+  <div class="rec">
+    <div class="deck">
+      <div class="deck-top">
+        <div class="cass-window"><i class="reel r1x" id="ra"></i><div class="tape"></div><i class="reel r2x" id="rb"></i></div>
+        <div class="counter" id="cnt" aria-label="Tape counter">0:00</div>
+      </div>
+      <svg id="svg" viewBox="0 0 960 150" role="img" aria-label="Sample meeting audio in three lanes, one per speaker"></svg>
+      <div class="btns">
+        <button type="button" class="key press" id="rew" aria-label="Back 30 seconds">⏪</button>
+        <button type="button" class="key big-k press" id="play" aria-pressed="false">Play</button>
+        <button type="button" class="key press" id="ffw" aria-label="Forward 30 seconds">⏩</button>
+      </div>
+    </div>
+    <div class="slots">
+      <p class="lab">Slide a question into the deck</p>
+      <div class="stickers" id="stk" role="group" aria-label="Sample questions"></div>
+      <div class="receipt-wrap"><div class="receipt" id="rcp" aria-live="polite"><p class="r-h">Waiting for a question</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="room r2" id="c2" aria-labelledby="h2">
+  <div class="room-h"><h2 id="h2">Page scanner</h2><p>Document AI. A model that reads scanned pages into text, tables and formulas, compressed so it fits on ordinary hardware. Turn the dial to change how its weights are stored.</p><p class="built"><b>Built</b>GPTQ quantization, vLLM serving, a full 1,651-page benchmark and public Hugging Face releases.</p></div>
+  <div class="scanner">
+    <div class="bed">
+      <div class="lid">
+        <svg id="page" viewBox="0 0 300 380" role="img" aria-label="A document page being read region by region"><rect width="300" height="380" rx="6" fill="#fffdf6"/><g id="regs"></g></svg>
+        <div class="bar" id="bar"></div>
+      </div>
+      <p class="cap">Page goes in</p>
+    </div>
+    <div class="tray"><pre class="print" id="md" aria-label="Output"></pre><p class="cap">Markdown and JSON come out</p></div>
+    <div class="panel">
+      <div class="dial-wrap" role="radiogroup" aria-label="Weights stored in">
+        <div class="dial" id="dial" aria-hidden="true"><i id="ptr"></i></div>
+        <button type="button" class="dl d0 press" role="radio" aria-checked="true" data-i="0">16 bit</button>
+        <button type="button" class="dl d1 press" role="radio" aria-checked="false" data-i="1">8 bit</button>
+        <button type="button" class="dl d2 press" role="radio" aria-checked="false" data-i="2">4 bit</button>
+      </div>
+      <div class="lcds">
+        <div class="lcd"><span class="l">Model file</span><b><span id="gb">1.92</span><small>GB</small></b><em id="dl"></em></div>
+        <div class="lcd"><span class="l">Score</span><b><span id="ov">96.38</span><small>/100</small></b></div>
+        <div class="lcd"><span class="l">Per page</span><b><span id="sc">6.39</span><small>s</small></b></div>
+        <div class="lcd"><span class="l">Pages an hour</span><b id="ph">563</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot"><p>Aditya Gadwal</p><a class="btn y press" href="../../">Open the full site</a></footer>
+
+<script src="../shared/data.js"></script>
+<script src="c.js"></script>
+</body>
+</html>

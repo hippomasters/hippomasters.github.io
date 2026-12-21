@@ -151,7 +151,7 @@
   }
   // toggle
   var btn = document.getElementById('cat-btn');
-  function setCat(on) { document.body.classList.toggle('nocat', !on); btn.setAttribute('aria-pressed', String(on)); btn.textContent = on ? 'Cat on' : 'Cat off'; try { localStorage.setItem('cat', on ? '1' : '0'); } catch (e) {} }
+  function setCat(on) { document.body.classList.toggle('nocat', !on); btn.setAttribute('aria-pressed', String(on)); btn.classList.toggle('off', !on); try { localStorage.setItem('cat', on ? '1' : '0'); } catch (e) {} }
   btn.addEventListener('click', function () { setCat(document.body.classList.contains('nocat')); });
   try { if (localStorage.getItem('cat') === '0') setCat(false); } catch (e) {}
   S.x = innerWidth - dims().W - 24; S.y = floorY();
