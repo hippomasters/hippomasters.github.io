@@ -25,7 +25,7 @@
   var zbox = $('#ok-zones'), swbox = $('#ok-sw'), cmd = $('#ok-cmd'), status = $('#ok-status'), vsteps = APP.$$('#ok-verify li'), timers = [];
   ZONES.forEach(function (n, i) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'zb'; b.dataset.i = i;
-    b.innerHTML = '<span></span><i></i>'; b.firstChild.textContent = n;
+    b.innerHTML = '<span></span><code></code><i></i>'; b.firstChild.textContent = n;
     b.addEventListener('click', function () { select(i); }); zbox.appendChild(b);
   });
   SW.forEach(function (h) {
@@ -34,8 +34,6 @@
   });
   var pick = document.createElement('input'); pick.type = 'color'; pick.setAttribute('aria-label', 'Custom colour'); pick.value = '#' + cur[0].toLowerCase();
   pick.addEventListener('input', function () { setColor(pick.value.slice(1).toUpperCase()); }); swbox.appendChild(pick);
-  var note = document.createElement('p'); note.className = 'cap'; note.textContent = 'Zones are listed in firmware order, the same order the command takes.';
-  zbox.after(note);
 
   function render() {
     keys.forEach(function (r) {
@@ -43,9 +41,11 @@
       r.setAttribute('opacity', refused ? .8 : (z === sel ? 1 : .8));
       r.setAttribute('stroke', z === sel && !refused ? '#e8eef2' : 'none'); r.setAttribute('stroke-width', 2);
     });
-    APP.$$('.zb', zbox).forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === sel)); b.lastChild.style.background = refused ? '#2a343c' : '#' + cur[i]; });
+    APP.$$('.zb', zbox).forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === sel)); b.lastChild.style.background = refused ? '#2a343c' : '#' + cur[i]; b.querySelector('code').textContent = cur[i]; });
     APP.$$('.sw', swbox).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.h === cur[sel])); });
-    cmd.textContent = 'sudo okeylitctl colors ' + cur.join(',');
+    cmd.textContent = 'sudo okeylitctl colors ' + cur.join(',\u200b');
+    var gl = document.getElementById('kb-glow'), gc = [cur[2], cur[2], cur[1], cur[0]];
+    for (var q = 0; q < 4; q++) gl.style.setProperty('--g' + q, refused ? '#2a343c' : '#' + gc[q]);
     svg.setAttribute('aria-label', 'Keyboard zones: ' + ZONES.map(function (n, i) { return n + ' ' + cur[i]; }).join(', '));
   }
   function verify() {
@@ -54,20 +54,20 @@
     var gap = APP.reduced ? 0 : 360;
     status.textContent = 'Checking…';
     vsteps.forEach(function (s, i) { s.classList.remove('on'); timers.push(setTimeout(function () { s.classList.add('on'); }, gap * i)); });
-    timers.push(setTimeout(function () { status.textContent = 'Colours match what was written.'; }, gap * 3));
+    timers.push(setTimeout(function () { status.textContent = 'Read-back matches the colours you chose.'; }, gap * 3));
   }
   function select(i) { sel = i; pick.value = '#' + cur[i].toLowerCase(); render(); }
   function setColor(h) { if (refused) return; cur[sel] = h; render(); verify(); }
   $('#ok-copy').addEventListener('click', function (e) {
     var b = e.currentTarget; var ok = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1400); };
-    if (navigator.clipboard) navigator.clipboard.writeText(cmd.textContent).then(ok, ok); else ok();
+    if (navigator.clipboard) navigator.clipboard.writeText(cmd.textContent.replace(/\u200b/g, '')).then(ok, ok); else ok();
   });
   var rb = $('#ok-refuse');
   rb.addEventListener('click', function () {
     refused = !refused; rb.setAttribute('aria-pressed', String(refused));
-    rb.textContent = refused ? 'Back to a supported laptop' : 'Try an untested laptop';
-    status.textContent = refused ? 'Refused before writing: this model is not on the tested list.' : 'Colours match what was written.';
-    render(); verify(); if (refused) status.textContent = 'Refused before writing: this model is not on the tested list.';
+    rb.textContent = refused ? 'Back to a supported laptop' : 'Show an untested laptop';
+    status.textContent = refused ? 'Refused before writing. This laptop is not on the tested list.' : 'Read-back matches the colours you chose.';
+    render(); verify(); if (refused) status.textContent = 'Refused before writing. This laptop is not on the tested list.';
   });
   render(); vsteps.forEach(function (s) { s.classList.add('on'); });
 })();
