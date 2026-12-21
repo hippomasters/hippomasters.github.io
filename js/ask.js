@@ -14,7 +14,7 @@
     test: 'tests evaluation benchmark backtest', eval: 'evaluation benchmark', metric: 'results evaluation score', benchmark: 'evaluation benchmark results',
     hire: 'student engineer roles', role: 'engineer student', degree: 'student b.tech', study: 'student b.tech', educat: 'student b.tech', univers: 'student nmims', college: 'student nmims',
     llm: 'language model ollama qwen', rag: 'retrieval hybrid rerank', search: 'retrieval keyword vector', retriev: 'hybrid rerank search',
-    privacy: 'local private', private: 'local gpu', offline: 'local gpu', local: 'local gpu',
+    cloud: 'local gpu private', server: 'local gpu', weather: 'weather era5 jma open-meteo', privacy: 'local private', private: 'local gpu', offline: 'local gpu', local: 'local gpu',
     ocr: 'document paddleocr pages', pdf: 'document pages', scan: 'document pages',
     install: 'install dkms make pip', safe: 'safety checks', secur: 'safety security',
     hardwar: 'laptop supported', laptop: 'laptop supported hardware', gpu: 'gpu rtx hardware',
@@ -44,11 +44,12 @@
   function expand(q) {
     q = q.replace(/made[- ]up|(making|make|makes|made) (things|stuff|facts|answers|stories) up/ig, 'hallucination');
     var base = tok(q), extra = [], lq = q.toLowerCase().replace(/[^a-z0-9. ]/g, ' ');
-    lq.split(/\s+/).forEach(function (w) { Object.keys(SYN).forEach(function (k) { if (w.indexOf(k) === 0) extra = extra.concat(tok(SYN[k])); }); });
+    var alt = {};
+    lq.split(/\s+/).forEach(function (w) { Object.keys(SYN).forEach(function (k) { if (w.indexOf(k) === 0) { var t = tok(SYN[k]); extra = extra.concat(t); var s = tok(w)[0]; if (s) alt[s] = (alt[s] || []).concat(t); } }); });
     if (/hallucinat|invent|fabricat/i.test(q)) extra = extra.concat(tok('guess citation answerable refuse verify'));
     if (/who are you|about you|yourself|background/i.test(q)) extra = extra.concat(tok('student engineer nmims'));
     var projects = []; PROJ.forEach(function (x) { if (x.re.test(lq)) projects.push(x.p); });
-    return { base: base, extra: extra, projects: projects };
+    return { base: base, extra: extra, projects: projects, alt: alt };
   }
   var docs = CORPUS.map(function (d) {
     var main = tok(d.t + ' ' + d.p), kw = tok(d.k || ''), tf = {};
@@ -69,18 +70,21 @@
       var grams = []; for (var i = 0; i < ex.base.length - 1; i++) grams.push(ex.base[i] + ' ' + ex.base[i + 1]);
       var scored = docs.map(function (d, i) {
         var s = bm25(uniq, d, 1) + bm25(ex.extra, d, .45), c = 0;
-        uniq.forEach(function (w) { if (d.tf[w]) c++; });
+        uniq.forEach(function (w) { if (d.tf[w] || (ex.alt[w] || []).some(function (a) { return d.tf[a]; })) c++; });
         return { i: i, kw: s, cov: uniq.length ? c / uniq.length : 0 };
       });
       scored.sort(function (a, b) { return b.kw - a.kw; });
       var pool = scored.slice(0, 10).filter(function (x) { return x.kw > 0; });
-      pool.forEach(function (x) { // rerank: phrase overlap, project named in the question
+      var rare = null, rareIdf = 0; // the rarest question word that appears in the notes
+      uniq.forEach(function (w) { if (df[w]) { var idf = Math.log(1 + (N - df[w] + .5) / (df[w] + .5)); if (idf > rareIdf) { rareIdf = idf; rare = w; } } });
+      pool.forEach(function (x) { // rerank: phrase overlap, project named in the question, the rarest word
+        if (rare && docs[x.i].tf[rare] >= 1) x.score0 = 1.5;
         var d = CORPUS[x.i], txt = tok(d.t).join(' '), b = 0;
         grams.forEach(function (g) { if (txt.indexOf(g) > -1) b += 1.2; });
         if (ex.projects.indexOf(d.p) > -1) b += 1.6;
         var kws = tok(d.k || ''); uniq.forEach(function (w) { if (kws.indexOf(w) > -1) b += .9; });
         if (/^\s*(what is|what's|what are|tell me about|explain|describe)\b/i.test(q) && (d.k || '').indexOf('overview') > -1) b += 2.5;
-        x.score = x.kw + b;
+        x.score = x.kw + b + (x.score0 || 0);
       });
       pool.sort(function (a, b) { return b.score - a.score; });
       var top = pool.slice(0, 3), t0 = top[0];
