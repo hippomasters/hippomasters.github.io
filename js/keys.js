@@ -71,7 +71,7 @@
   $('#ok-copy').addEventListener('click', function (e) {
     var b = e.currentTarget, ok = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy command'; }, 1400); };
     var txt = 'sudo okeylitctl colors ' + cur.join(',');
-    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, ok); else ok();
+    ok(); try { if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(function () {}); } catch (x) {}
   });
   var rb = $('#ok-refuse');
   rb.addEventListener('click', function () {

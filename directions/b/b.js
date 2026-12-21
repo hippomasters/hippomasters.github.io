@@ -92,3 +92,15 @@
   [].forEach.call(sg.children, function (b) { b.addEventListener('click', function () { set(+b.dataset.i); }); });
   window.addEventListener('resize', hist); window.addEventListener('load', hist); set(0); window.__setB = set;
 })();
+/* clicking a transcript row shows that passage as a record */
+(function () {
+  var js = document.getElementById('json'), rows = document.querySelectorAll('#turns li'), T = D.AQ.T;
+  [].forEach.call(rows, function (li, k) {
+    li.tabIndex = 0;
+    function open() {
+      js.textContent = '{\n  "passage": ' + (k + 1) + ',\n  "speaker": "' + D.AQ.SP[T[k][2]] + '",\n  "start": "' + D.fmt(T[k][0]) + '",\n  "text": ' + JSON.stringify(T[k][3]) + '\n}';
+      [].forEach.call(rows, function (x) { x.classList.toggle('sel', x === li); });
+    }
+    li.addEventListener('click', open); li.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  });
+})();

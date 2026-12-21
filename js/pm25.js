@@ -112,7 +112,9 @@
       var c = cat(+s.PM25), x = ox + (+s.Longitude - minLo) * k * S, y = oy + (maxLa - +s.Latitude) * S;
       var ci = el('circle', { cx: x, cy: y, r: 9, fill: c.c, stroke: '#0b0f13', 'stroke-width': 2, tabindex: 0, role: 'img', 'aria-label': s.Station + ', ' + s.PM25 + ' micrograms per cubic metre, ' + c.n }, svg);
       var show = function () { cap.textContent = s.Station + ' · ' + s.PM25 + ' µg/m³ · ' + c.n; }, hide = function () { cap.textContent = def; };
-      ci.addEventListener('mouseenter', show); ci.addEventListener('focus', show); ci.addEventListener('mouseleave', hide); ci.addEventListener('blur', hide);
+      ci.addEventListener('mouseenter', show); ci.addEventListener('focus', show); ci.addEventListener('mouseleave', function () { if (!ci.classList.contains('sel')) hide(); }); ci.addEventListener('blur', function () { if (!ci.classList.contains('sel')) hide(); });
+      ci.addEventListener('click', function () { var was = ci.classList.contains('sel'); [].forEach.call(svg.querySelectorAll('circle'), function (c) { c.classList.remove('sel'); c.setAttribute('stroke', '#0b0f13'); }); if (was) { hide(); return; } ci.classList.add('sel'); ci.setAttribute('stroke', '#fff'); show(); });
+      ci.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ci.dispatchEvent(new Event('click')); } });
       var t = el('text', { x: x, y: y + 3.5, 'text-anchor': 'middle', 'pointer-events': 'none' }, svg); t.textContent = s.PM25; t.style.cssText = 'fill:#10140e;font-size:8.5px;font-weight:700'; if (/Very|Severe/.test(c.n)) t.style.fill = '#fff';
     });
   }

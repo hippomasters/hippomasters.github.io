@@ -23,7 +23,7 @@
     <p class="sub">This box is a small retrieval system. It searches notes on my five projects in your browser and answers from what it finds, with citations.</p>
     <form class="q" id="bf" autocomplete="off">
       <label class="sr" for="bq">Question</label>
-      <input id="bq" type="text" placeholder="How do you stop the model from making things up?" enterkeyhint="send">
+      <input id="bq" type="text" placeholder="Ask about my work" enterkeyhint="send">
       <button type="submit">Run</button>
     </form>
     <div class="samples" id="bs"></div>
@@ -38,7 +38,9 @@
   <aside class="bench-r">
     <p class="lab">Index <span id="idxn"></span></p>
     <div class="mem" id="mem" aria-hidden="true"></div>
+    <p class="note">Each square is one passage. Numbers mark the ranks that were retrieved.</p>
     <ol class="rank" id="rank" aria-label="Retrieved passages"></ol>
+    <p class="note">Bar length is the relevance score, relative to the best match.</p>
     <p class="lab keyl"><i style="--c:#62a8ff"></i>Audio Q&amp;A <i style="--c:#ff8a73"></i>Document AI <i style="--c:#7fd6a6"></i>Delhi <i style="--c:#e9c46a"></i>Vinyl Bar <i style="--c:#c3a6ff"></i>OKeyLitCtl <i style="--c:#8b98a5"></i>About</p>
   </aside>
 </section>

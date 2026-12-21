@@ -110,3 +110,16 @@ body.paused .deck .reel{animation-play-state:paused!important}
 .foot p{font-size:clamp(44px,9vw,140px);font-weight:800;letter-spacing:-.06em;line-height:.85}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.001s!important}html{scroll-behavior:auto}}
 @media (max-width:1000px){.hero,.rec,.scanner,.room-h{grid-template-columns:1fr}.desk{height:420px}.top nav a:not(:last-child){display:none}.print{transform:none}}
+.scn .base{display:flex;align-items:center;gap:8px;background:#cfd4d8;border:4px solid var(--k);border-radius:0 0 14px 14px;margin-top:-4px;padding:8px 12px;box-shadow:var(--sh)}
+.scn .base i{width:12px;height:12px;border-radius:50%;background:#35b34a;border:2px solid var(--k);display:block}
+.scn .base span{flex:1;height:8px;background:var(--k);border-radius:4px}
+.kbd{grid-template-columns:repeat(4,1fr);padding-top:12px}
+.kbd .rowk{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
+.kbd .rowk i{aspect-ratio:1;border:2px solid var(--k);border-radius:5px;background:#e7e1d1;display:block}
+.cassette .win{position:relative}
+.cassette .win:after{content:"";position:absolute;left:30%;right:30%;top:50%;height:4px;background:#6b4a2b;transform:translateY(-50%)}
+.cassette:after{content:"";display:block;width:50%;height:16px;margin:12px auto 0;background:var(--paper);border:3px solid var(--k);border-radius:4px 4px 10px 10px}
+.chip{border-radius:6px}
+.obj .tag{border-radius:6px}
+.key.down{transform:translate(4px,4px);box-shadow:0 0 0 var(--k)}
+.built b{display:block;width:max-content;margin-bottom:8px}.room-h{gap:clamp(20px,3vw,48px)}

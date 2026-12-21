@@ -69,3 +69,5 @@
   (function loop(now) { var H = $('.lid').clientHeight - 20; if (!paused) { var p = ((now - t0) % (dur + 1000)) / dur, y = Math.min(1, p) * 380; bar.style.top = (10 + Math.min(1, p) * (H - 10)) + 'px'; bar.style.opacity = p > 1 ? 0 : .9; upto(p > 1 ? 999 : y); } else { bar.style.opacity = 0; upto(999); } requestAnimationFrame(loop); })(t0);
   set(0); upto(999); window.__setC = set;
 })();
+/* physical feedback on every key press */
+document.querySelectorAll('.key').forEach(function (b) { b.addEventListener('click', function () { b.classList.add('down'); setTimeout(function () { b.classList.remove('down'); }, 140); }); });

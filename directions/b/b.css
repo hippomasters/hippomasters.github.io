@@ -88,3 +88,8 @@ a{color:inherit}
   .top nav a:not(:last-child){display:none}.tag{display:none}.top nav{margin-left:auto}
   .pipe{grid-template-columns:1fr 1fr}.turns li{grid-template-columns:26px 1fr}.turns em{display:none}
 }
+.note{font:12px var(--mono);color:var(--t3);margin:-8px 0 14px}
+.rank .bar{height:4px}
+.turns li.sel{border-color:var(--blue)}
+.turns li.dim{opacity:.55}
+@media (max-width:700px){.bench{padding-top:20px}.bench h1{font-size:clamp(44px,15vw,72px)}.sub{font-size:16px;margin:12px 0 18px}.ans{min-height:120px}}

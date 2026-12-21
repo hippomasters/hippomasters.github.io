@@ -424,3 +424,16 @@ body.nocat #cat,body.nocat #hearts{display:none}
 .foot-name{font-size:clamp(40px,8vw,128px);font-weight:800;letter-spacing:-.055em;line-height:.9;grid-column:auto}
 @media (max-width:1000px){.contact-grid{grid-template-columns:1fr}}
 @media (max-width:760px){.ask-form{flex-direction:column}.built{grid-template-columns:1fr;gap:4px}.tool{width:40px;height:40px}}
+.vp-ctl button[aria-pressed="true"]{color:var(--acc);background:#2c2b29}.vp-ctl button.tap{background:#3a3835}#air-map circle.sel{stroke-width:3}
+
+/* round 4: delight */
+.hero h1 .ch{display:inline-block;transform:translateY(.45em) rotate(6deg);opacity:0;transition:transform .8s var(--ease),opacity .6s var(--ease);transition-delay:var(--d,0ms)}
+.hero.in h1 .ch{transform:none;opacity:1}
+.hero.in h1 .ch:hover{transform:translateY(-.06em) rotate(-4deg);transition-delay:0ms;transition-duration:.25s}
+.hero h1 .ch{-webkit-text-stroke:inherit}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(0);z-index:60;pointer-events:none}
+.btn{transition:background-color .2s,border-color .2s,color .2s,transform .2s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(1px) scale(.98)}
+.q:active,.chip-q:active,.zb:active,.sw:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.hero h1 .ch{transform:none;opacity:1}#progress{display:none}}

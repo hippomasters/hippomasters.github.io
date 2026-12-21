@@ -25,8 +25,15 @@
     if (spinning && APP.live('vinyl-bar') && !panel.hidden) { p = (p + (now - last) / 1000 / TOTAL) % 1; paint(); }
     last = now; requestAnimationFrame(loop);
   })(last);
-  paint();
+  paint(); window.__vbReset = function () { p = 0; paint(); };
   // open it for the visitor once the demo step is on screen, unless they already tapped
   var done = false;
   APP.onStep('s-demo', function (stp) { if (stp.parentNode.id === 'vinyl-bar' && !done) { done = true; setTimeout(function () { if (!touched) open(true); }, APP.reduced ? 0 : 1800); } });
+})();
+/* transport buttons: shuffle and repeat toggle, previous and next restart the track */
+(function () {
+  var b = document.querySelectorAll('.vp-ctl button:not(.pp)');
+  if (b.length < 4) return;
+  [b[0], b[3]].forEach(function (x) { x.setAttribute('aria-pressed', 'false'); x.addEventListener('click', function () { x.setAttribute('aria-pressed', String(x.getAttribute('aria-pressed') !== 'true')); }); });
+  [b[1], b[2]].forEach(function (x) { x.addEventListener('click', function () { if (window.__vbReset) window.__vbReset(); x.classList.add('tap'); setTimeout(function () { x.classList.remove('tap'); }, 200); }); });
 })();

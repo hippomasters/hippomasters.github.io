@@ -90,3 +90,6 @@ figcaption{font:400 13px var(--mono);color:var(--mute);margin-top:10px}
   .bar nav a:not(:last-child){display:none}.bar nav{margin-left:auto}
   .hero h1 span:last-child{margin-left:.2em}
 }
+.hero h1{line-height:.84;padding-bottom:clamp(28px,5vw,72px);letter-spacing:-.065em}
+.cols{margin-top:8px}
+.cols dd{font-size:clamp(15px,1.15vw,18px)}
