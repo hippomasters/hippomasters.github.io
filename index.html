@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aditya Gadwal · ML systems on local hardware</title>
+<meta name="description" content="Aditya Gadwal builds ML systems that run on local hardware: model quantization, speech and retrieval pipelines, plus Linux desktop and kernel tools.">
+<meta name="theme-color" content="#0e1317">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230e1317'/%3E%3Crect x='3' y='3' width='4' height='4' fill='%23ffb347'/%3E%3Crect x='9' y='3' width='4' height='4' fill='%23ffb347' opacity='.6'/%3E%3Crect x='3' y='9' width='4' height='4' fill='%23ffb347' opacity='.35'/%3E%3Crect x='9' y='9' width='4' height='4' fill='%23ffb347' opacity='.8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="#top">Aditya Gadwal</a>
+  <nav aria-label="Sections">
+    <a href="#paddleocr">PaddleOCR-VL</a>
+    <a href="#audio-qa">Audio Q&amp;A</a>
+    <a href="#vinyl-bar">Vinyl Bar</a>
+    <a href="#okeylitctl">OKeyLitCtl</a>
+    <a href="#more">More</a>
+  </nav>
+  <div class="tools">
+    <button class="tool" id="motion-btn" type="button" aria-pressed="false">Pause motion</button>
+    <button class="tool" id="cat-btn" type="button" aria-pressed="true">Cat on</button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <p class="kicker">B.Tech AI &amp; ML, NMIMS MPSTME Shirpur, 2023–2027</p>
+    <h1>Aditya Gadwal</h1>
+    <p class="lede">I build ML systems that run on local hardware: model quantization, speech and retrieval pipelines. I also write Linux desktop and kernel tools.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/hippomasters" rel="noopener">GitHub</a>
+      <a class="btn" href="https://huggingface.co/adityatrha" rel="noopener">Hugging Face</a>
+      <a class="textlink" href="#paddleocr">See the quantization work</a>
+    </div>
+  </div>
+  <figure class="lattice" data-perch>
+    <canvas id="lattice" aria-hidden="true"></canvas>
+    <figcaption>
+      <span class="lat-fmt" id="lat-fmt" aria-live="off">16-bit</span>
+      <span class="lat-note">The 234 weight matrices of PaddleOCR-VL-1.6 at 16, 8 and 4 bits. Click to step.</span>
+    </figcaption>
+  </figure>
+</section>
+
+<!-- LEAD: PADDLEOCR -->
+<section class="lead" id="paddleocr" aria-labelledby="h-paddle">
+  <div class="lead-head">
+    <h2 id="h-paddle">PaddleOCR-VL-1.6, quantized to 8 and 4 bits</h2>
+    <p class="lead-sum" id="pd-sum" aria-live="polite">Reference model in BF16.</p>
+  </div>
+  <p class="lead-body">Weight-only GPTQ at group size 128 across 234 weight matrices, calibrated on 512 DocLayNet pages. Every number here is measured on all 1,651 pages of OmniDocBench v1.6 with the official evaluator. Move the switch to change the precision.</p>
+
+  <div class="pd" data-perch>
+    <div class="pd-controls">
+      <fieldset class="seg" id="pd-seg">
+        <legend class="sr">Precision</legend>
+        <label><input type="radio" name="prec" value="0" checked><span>BF16</span></label>
+        <label><input type="radio" name="prec" value="1"><span>W8A16</span></label>
+        <label><input type="radio" name="prec" value="2"><span>W4A16</span></label>
+      </fieldset>
+      <label class="slider"><span class="sr">Bits per weight</span>
+        <input type="range" id="pd-range" min="0" max="2" step="1" value="0" aria-valuetext="16 bits per weight">
+        <span class="ticks" aria-hidden="true"><i>16 bit</i><i>8 bit</i><i>4 bit</i></span>
+      </label>
+    </div>
+
+    <div class="pd-grid">
+      <div class="pd-weights">
+        <h3>Weights on disk</h3>
+        <div class="big"><span id="pd-gb">1.92</span><small>GB</small><em id="pd-delta"></em></div>
+        <div class="membar" aria-hidden="true">
+          <div class="membar-ghost"></div>
+          <div class="membar-fill" id="pd-bar"></div>
+        </div>
+        <canvas id="pd-field" aria-hidden="true"></canvas>
+        <p class="cap" id="pd-levels">Each weight takes 16 bits.</p>
+      </div>
+
+      <div class="pd-score">
+        <h3>OmniDocBench v1.6 score</h3>
+        <div class="big"><span id="pd-overall">96.38</span><small>overall</small></div>
+        <ul class="dots" id="pd-dots"></ul>
+        <p class="cap dots-key"><i class="k-ref"></i>Other precisions <i class="k-act"></i>Selected</p>
+      </div>
+
+      <div class="pd-speed">
+        <h3>Speed on the benchmark</h3>
+        <div class="big"><span id="pd-sec">6.39</span><small>s per page</small></div>
+        <div class="runway" aria-hidden="true"><div class="pg" id="pd-page"></div></div>
+        <dl class="kv">
+          <div><dt>Relative speed</dt><dd id="pd-x">1.00×</dd></div>
+          <div><dt>Pages per hour</dt><dd id="pd-ph">563</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="flow" aria-label="Pipeline">
+      <ol id="pd-flow">
+        <li><b>PP-DocLayoutV3</b><span>finds layout regions</span></li>
+        <li><b>Region crops</b><span>one image per block</span></li>
+        <li><b>PaddleOCR-VL-1.6</b><span>served with vLLM</span></li>
+        <li><b>Markdown + JSON</b><span>page output</span></li>
+      </ol>
+      <i class="packet" id="pd-packet" aria-hidden="true"></i>
+    </div>
+  </div>
+
+  <div class="links">
+    <a class="btn" href="https://github.com/hippomasters/paddleocr-vl-quantization-capstone" rel="noopener">Repository</a>
+    <a class="btn" href="https://huggingface.co/adityatrha/PaddleOCR-VL-1.6-GPTQ-W8A16-G128" rel="noopener">W8A16 model</a>
+    <a class="btn" href="https://huggingface.co/adityatrha/PaddleOCR-VL-1.6-GPTQ-W4A16-G128" rel="noopener">W4A16 model</a>
+    <span class="meta">Public weights, Apache-2.0. A local browser demo compares the three models side by side.</span>
+  </div>
+</section>
+
+<!-- AUDIO QA -->
+<section class="audio" id="audio-qa" aria-labelledby="h-audio">
+  <div class="sec-head">
+    <h2 id="h-audio">Ask a meeting recording a question and get the speaker and the time</h2>
+    <p>Every answer cites who said it and when. When the recording does not contain the answer, it says so. Everything runs on the local machine.</p>
+  </div>
+
+  <div class="aq" data-perch>
+    <div class="aq-wave">
+      <div class="aq-bar">
+        <button class="play" id="aq-play" type="button" aria-pressed="false">Play</button>
+        <span class="clock" id="aq-clock">0:00 / 24:10</span>
+        <span class="legend"><i class="s0"></i>Speaker A <i class="s1"></i>Speaker B <i class="s2"></i>Speaker C</span>
+      </div>
+      <svg id="aq-svg" viewBox="0 0 960 150" role="img" aria-label="Waveform of a sample meeting, coloured by speaker"></svg>
+      <ol class="turns" id="aq-turns"></ol>
+    </div>
+
+    <div class="aq-ask">
+      <h3>Sample questions</h3>
+      <div class="qs" id="aq-qs" role="group" aria-label="Sample questions"></div>
+      <ol class="steps" id="aq-steps">
+        <li data-i="0"><b>Search</b><span>keyword (FTS5) and vector (sqlite-vec) over speaker-turn passages</span></li>
+        <li data-i="1"><b>Rerank</b><span>Qwen3-Reranker keeps the top 5</span></li>
+        <li data-i="2"><b>Answer</b><span>local LLM through Ollama, structured output</span></li>
+        <li data-i="3"><b>Citation check</b><span>the cited passage must support the answer</span></li>
+      </ol>
+      <div class="answer" id="aq-answer" aria-live="polite">
+        <p class="a-text">Pick a question.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="aq-stats">
+    <div class="stat-block">
+      <h3>Word error rate</h3>
+      <div class="cmp"><span>Cohere Transcribe 2.0</span><div class="track"><i style="--w:20.2%"></i></div><b>20.2%</b></div>
+      <div class="cmp dim"><span>Whisper + pyannote</span><div class="track"><i style="--w:27.1%"></i></div><b>27.1%</b></div>
+    </div>
+    <div class="stat-block">
+      <h3>Words with the right speaker</h3>
+      <div class="cmp"><span>Nemotron-3-Diarization</span><div class="track"><i style="--w:93.3%"></i></div><b>93.3%</b></div>
+      <div class="cmp dim"><span>Whisper + pyannote</span><div class="track"><i style="--w:88.6%"></i></div><b>88.6%</b></div>
+    </div>
+    <div class="stat-block">
+      <h3>Right passage in the top 5</h3>
+      <div class="cmp"><span>1,037 held-out questions, 60 AMI meetings</span><div class="track"><i style="--w:94.7%"></i></div><b>94.7%</b></div>
+    </div>
+    <div class="stat-block">
+      <h3>First answer</h3>
+      <div class="big"><span>~26</span><small>s median</small></div>
+      <p class="cap">From a new 11–31 minute recording, on an RTX 4070 Laptop.</p>
+    </div>
+  </div>
+  <div class="links"><a class="btn" href="https://github.com/hippomasters/audio-qa-app" rel="noopener">Repository</a></div>
+</section>
+
+<!-- VINYL BAR -->
+<section class="vinyl" id="vinyl-bar" aria-labelledby="h-vinyl">
+  <div class="sec-head">
+    <h2 id="h-vinyl">Vinyl Bar: Spotify in one Waybar icon</h2>
+    <p>A Spotify panel for Linux desktops. One icon sits in Waybar, and a GTK 4 / libadwaita panel opens when you tap it. Playback comes from a local Spotify Connect player, with the Spotify Web API for the library.</p>
+  </div>
+  <div class="vb" data-perch>
+    <div class="vb-stage">
+      <div class="waybar" role="group" aria-label="Waybar mock">
+        <span class="ws"><i class="on"></i><i></i><i></i><i></i></span>
+        <span class="wtitle">~/projects</span>
+        <span class="spacer"></span>
+        <button class="wicon" id="vb-icon" type="button" aria-expanded="true" aria-controls="vb-panel" aria-label="Vinyl Bar icon: open panel">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>
+        </button>
+        <span class="wclock" id="vb-clock">--:--</span>
+      </div>
+      <div class="vb-panel" id="vb-panel">
+        <div class="record" id="vb-record" aria-hidden="true"><div class="label"></div></div>
+        <div class="np">
+          <b>Paper Lanterns</b>
+          <span>Juniper Vale · Low Tide Hours</span>
+          <div class="prog"><i id="vb-prog"></i></div>
+          <div class="ctl">
+            <button type="button" id="vb-pp" aria-pressed="true">Pause</button>
+          </div>
+        </div>
+      </div>
+      <p class="hint" id="vb-hint">Tap the icon in the bar to close the panel.</p>
+    </div>
+    <figure class="vb-shot">
+      <img src="assets/now-playing.png" width="900" height="720" alt="The Vinyl Bar panel showing the now-playing view and playlists" loading="lazy">
+    </figure>
+  </div>
+  <div class="facts">
+    <span>v0.2.0 released</span><span>CI builds for Arch, Debian and Fedora</span><span>Unlicense</span>
+    <a class="btn" href="https://github.com/hippomasters/vinyl-bar" rel="noopener">Repository</a>
+  </div>
+</section>
+
+<!-- OKEYLITCTL -->
+<section class="okl" id="okeylitctl" aria-labelledby="h-okl">
+  <div class="sec-head">
+    <h2 id="h-okl">OKeyLitCtl: recolour an HP OMEN keyboard from the kernel</h2>
+    <p>A Linux kernel module and CLI for the four-zone RGB keyboard of HP OMEN laptops, using the firmware WMI interface. It writes only the colour bytes, reads them back to verify, and refuses hardware it has not been tested on.</p>
+  </div>
+  <div class="ok" data-perch>
+    <svg id="ok-kb" viewBox="0 0 700 232" role="img" aria-label="Keyboard drawn in four colour zones"></svg>
+    <div class="ok-ctl">
+      <div class="zones" id="ok-zones" role="group" aria-label="Zones in firmware order"></div>
+      <div class="swatches" id="ok-sw" role="group" aria-label="Colour for the selected zone"></div>
+      <div class="cmd">
+        <code id="ok-cmd">sudo okeylitctl colors FF5A36,2F9BFF,3DDC84,FFD23F</code>
+        <button type="button" id="ok-copy">Copy</button>
+      </div>
+      <ol class="verify" id="ok-verify">
+        <li>Write colour bytes</li><li>Read them back</li><li>Compare</li>
+      </ol>
+      <div class="ok-row">
+        <button type="button" class="btn" id="ok-refuse" aria-pressed="false">Try an untested laptop</button>
+        <span class="status" id="ok-status" aria-live="polite">Colours match what was written.</span>
+      </div>
+    </div>
+  </div>
+  <div class="facts">
+    <span>Kernel module + CLI</span><span>DKMS package</span><span>GPL-2.0</span>
+    <a class="btn" href="https://github.com/hippomasters/okeylitctl" rel="noopener">Repository</a>
+  </div>
+</section>
+
+<!-- MORE -->
+<section class="more" id="more" aria-labelledby="h-more">
+  <h2 id="h-more">Also</h2>
+  <ul>
+    <li>
+      <a href="https://github.com/hippomasters/delhi-pm25-forecast" rel="noopener">
+        <b>Delhi PM2.5 forecast</b>
+        <span>A 7-day daily forecast with a calibrated 90% range. An ensemble of gradient boosting, an MLP and dynamic harmonic regression, updated daily.</span>
+      </a>
+    </li>
+    <li>
+      <a href="https://github.com/hippomasters/Rl-project-Data-Center-Cooling-Optimization-" rel="noopener">
+        <b>Data-centre cooling with RL</b>
+        <span>Continuous-control RL agents against a PID baseline, in a custom cooling simulator.</span>
+      </a>
+    </li>
+    <li>
+      <a href="https://github.com/hippomasters/AISEHACK-PHASE-2" rel="noopener">
+        <b>AISEHack Phase 2</b>
+        <span>Hackathon entry forecasting a PM2.5 field over India with neural models.</span>
+      </a>
+    </li>
+  </ul>
+</section>
+</main>
+
+<footer class="foot">
+  <div>
+    <b>Aditya Gadwal</b>
+    <span>ML systems on local hardware</span>
+  </div>
+  <div class="foot-links">
+    <a href="https://github.com/hippomasters" rel="noopener">GitHub</a>
+    <a href="https://huggingface.co/adityatrha" rel="noopener">Hugging Face</a>
+  </div>
+</footer>
+
+<canvas id="cat" width="32" height="24" role="button" tabindex="0" aria-label="Pet the cat"></canvas>
+<div id="hearts" aria-hidden="true"></div>
+
+<script src="js/core.js"></script>
+<script src="js/hero.js"></script>
+<script src="js/paddle.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/vinyl.js"></script>
+<script src="js/keys.js"></script>
+<script src="js/cat.js"></script>
+</body>
+</html>
