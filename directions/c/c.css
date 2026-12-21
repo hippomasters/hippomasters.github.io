@@ -617,3 +617,27 @@ input[type=range]::-moz-range-thumb{width:16px;height:24px;border-radius:5px;bac
 @media (max-width:1100px){.lamp svg{width:96px;height:120px}.clip{margin-right:0}}
 @media (max-width:760px){.tubes{grid-template-columns:28px repeat(7,minmax(0,1fr));--th:160px;gap:4px}.axis span{font-size:10px;right:4px}.wall{width:calc(100% - 32px)}}
 .nt *,.nt *::before,.nt *::after{transition:none!important}
+
+/* ---------- sixth pass ---------- */
+.clip{margin-right:128px}.lamp{right:-120px}
+.tube .rng{border-width:3px;left:-9px;right:-9px;background:rgba(255,255,255,.35);box-shadow:0 0 0 1.5px var(--paper)}
+.legend{gap:4px;border:0;overflow:visible}
+.legend span{border:2px solid var(--line);border-radius:4px}
+.vb-grid{gap:40px 48px}
+@media (max-width:1100px){.clip{margin-right:0}.lamp{right:0}}
+@media (max-width:760px){.kc-leg{font-size:19px!important}.kc-leg2{font-size:13px!important}.laptop .deck{padding:28px 12px 20px}}
+@media (max-width:760px){.screen{height:640px}.photo{margin:0 14px}}
+
+/* ---------- seventh pass ---------- */
+.c-path{stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.p-out{min-height:150px}
+.receipt .r-idle{padding:20px 0;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.typer-row .go{flex:0 0 auto}
+.bizcard{max-width:880px;padding:40px;grid-template-columns:minmax(0,1fr);gap:20px}
+.bizcard p{font-size:20px;max-width:46ch}
+.bizcard .btn{min-height:52px;font-size:18px}
+.card-out .idle{padding-top:44px}
+.c-path{stroke:#b5774a}
+.c-win{fill:#33444c}
+.p-out{min-height:120px}

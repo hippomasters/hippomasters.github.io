@@ -13,7 +13,7 @@
   ];
   var NP = [[['Num', 1, 1], ['/', 1, 1], ['*', 1, 1], ['−', 1, 1]], [['7', 1, 1], ['8', 1, 1], ['9', 1, 1], ['+', 1, 2]], [['4', 1, 1], ['5', 1, 1], ['6', 1, 1]], [['1', 1, 1], ['2', 1, 1], ['3', 1, 1], ['Ent', 1, 2]], [['0', 2, 1], ['.', 1, 1]]];
   var P = 44, GAP = 4, X0 = 20, Y0 = 20;
-  var well = mk('rect', { x: 6, y: 6, width: 900, height: 288, rx: 10, 'class': 'kb-well' }, svg);
+  var well = mk('rect', { x: 6, y: 6, width: 900, height: 344, rx: 10, 'class': 'kb-well' }, svg);
   var defs = mk('defs', {}, svg), f = mk('filter', { id: 'ledglow', x: '-30%', y: '-30%', width: '160%', height: '160%' }, defs); mk('feGaussianBlur', { stdDeviation: 5 }, f);
   var glow = mk('g', { 'class': 'led-glow', filter: 'url(#ledglow)', opacity: .6 }, svg), keysG = mk('g', {}, svg);
   function zoneOf(label, x) { if ('WASD'.indexOf(label) > -1 && label.length === 1) return 3; if (x >= 10) return 0; return x < 5 ? 2 : 1; }
@@ -33,7 +33,8 @@
   }
   R.forEach(function (row, ri) { var x = 0; row.forEach(function (k) { var lab = Array.isArray(k) ? k[0] : k, w = Array.isArray(k) ? k[1] : 1; key(lab, x, ri, w, 1, zoneOf(lab, x + w / 2), false); x += w; }); });
   var nx = 15.7; NP.forEach(function (row, ri) { var x = 0; row.forEach(function (k) { key(k[0], nx + x, ri + 1, k[1], k[2], 0, true); x += k[1]; }); });
-  mk('text', { x: 456, y: 290, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: '#78909a', 'font-family': 'Bricolage, sans-serif' }, svg).textContent = 'OMEN';
+  [['Left', 20, 240, 2], ['Center', 240, 460, 1], ['Right', 460, 887, 0]].forEach(function (z) { mk('path', { d: 'M' + (z[1] + 4) + ' 298v6h' + (z[2] - z[1] - 8) + 'v-6', fill: 'none', stroke: '#78909a', 'stroke-width': 2 }, svg); var t = mk('text', { x: (z[1] + z[2]) / 2, y: 322, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, style: 'fill:var(--z' + z[3] + ')' }, svg); t.textContent = z[0] + ' zone'; });
+  mk('text', { x: 20, y: 346, 'font-size': 13, 'font-weight': 600, fill: '#9db0b8', 'class': 'zn-note' }, svg).textContent = 'The four WASD keys are their own zone. Firmware order: Right, Center, Left, WASD.';
   /* physical keys press the caps too */
   document.addEventListener('keydown', function (e) {
     if (/INPUT|SELECT|TEXTAREA/.test((e.target.tagName || '')) || e.ctrlKey || e.metaKey || e.altKey) return; var k = e.key.length === 1 ? e.key.toUpperCase() : e.key, id = k.replace(/[^A-Za-z0-9]/g, '');
@@ -77,6 +78,7 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fallback); else fallback();
     function fallback() { var ta = document.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); done(); }
   });
+  function fit() { svg.setAttribute('viewBox', innerWidth < 760 ? '0 0 700 356' : '0 0 912 356'); } fit(); addEventListener('resize', fit);
   new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   render(); reset();
 })();

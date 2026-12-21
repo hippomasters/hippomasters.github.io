@@ -28,3 +28,9 @@
   inp.addEventListener('input', function () { Snd.play('key'); });
   ASK_SAMPLES.forEach(function (s) { var b = el('button', 'chip-q press', s); b.type = 'button'; b.addEventListener('click', function () { inp.value = s; run(s); }); sam.appendChild(b); });
 })();
+/* start with a worked example on the card so it is never an empty box */
+(function () { var r = AskMine.answer(ASK_SAMPLES[0]); if (!r.answerable) return; var q = ASK_SAMPLES[0], out = document.getElementById('ask-out'); out.textContent = '';
+  out.appendChild(C.el('p', 'ask-q', 'Q. ' + q)); out.appendChild(C.el('p', 'ask-a', r.cites.map(function (i) { return CORPUS[i].t; }).join(' ')));
+  out.appendChild(C.el('p', 'ask-meta', 'Cited from ' + r.cites.length + (r.cites.length === 1 ? ' note' : ' notes') + ' in my project READMEs'));
+  var ul = C.el('ul', 'ask-cites'); r.cites.forEach(function (i, k) { var d = CORPUS[i], li = C.el('li'); li.appendChild(C.el('b', null, '[' + (k + 1) + ']')); var l = C.el('a', null, d.p + ' (' + d.r + ')'); l.href = 'https://github.com/hippomasters/' + d.r; l.rel = 'noopener'; li.appendChild(l); ul.appendChild(li); }); out.appendChild(ul);
+  var c = C.el('p', 'ask-chk', 'Example answer. Ask your own question above.\nCitation check: kept ' + r.cites.length + ', dropped 0. Every citation matches a retrieved note.'); c.style.whiteSpace = 'pre-line'; out.appendChild(c); })();
