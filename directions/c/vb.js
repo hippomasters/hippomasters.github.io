@@ -56,3 +56,9 @@
   addEventListener('pagehide', function () { Snd.crackleStop(); });
   document.addEventListener('visibilitychange', function () { if (document.hidden) Snd.crackleStop(); else fx(); });
 })();
+/* open the panel once for the visitor when the monitor first scrolls into view, unless they already pressed the icon */
+(function () {
+  var mon = document.querySelector('.monitor'), done = false; if (!mon) return;
+  new IntersectionObserver(function (en) { if (en[0].isIntersecting && !done) { done = true; setTimeout(function () { var ic = document.getElementById('vb-icon'), p = document.getElementById('vb-panel'); if (p.hidden && !window.__vbTouched) ic.click(); }, 700); } }, { threshold: .5 }).observe(mon);
+  document.getElementById('vb-icon').addEventListener('pointerdown', function () { window.__vbTouched = true; });
+})();

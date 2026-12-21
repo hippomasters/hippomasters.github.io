@@ -46,7 +46,9 @@
 
   function buildTubes() {
     var box = $('#tubes'); box.textContent = ''; tubes = [];
+    var ax = el('div', 'axis'); ax.setAttribute('aria-hidden', 'true'); box.appendChild(ax);
     SM = Math.max(300, Math.ceil(Math.max.apply(null, F.map(function (f) { return +f.High90; })) / 50) * 50);
+    [0, 100, 200, 300].filter(function (v) { return v <= SM; }).forEach(function (v) { var s = el('span', null, v); s.style.bottom = (3 + v / SM * 100 * 0.97) + '%'; ax.appendChild(s); });
     F.forEach(function (f, i) {
       var v = +f.PM25, c = cat(v), b = el('button', 'tube press'); b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', f.DayLabel + ': ' + Math.round(v) + ' micrograms per cubic metre, ' + c.n + ', likely range ' + f.Low90 + ' to ' + f.High90);
       var gl = el('span', 'glassv'), fl = el('span', 'fill'), rg = el('span', 'rng'); fl.style.setProperty('--c', c.c); fl.style.setProperty('--h', '0%');
@@ -91,7 +93,7 @@
       function sel2() { $$('.pin', s).forEach(function (q) { q.classList.remove('sel'); }); g.classList.add('sel'); $('#pin-read').textContent = p.t.Station + ': ' + Math.round(v) + ' µg/m³, ' + ct.n + ', ' + dly(p.t.Date) + '.'; Snd.play('pop'); }
       g.addEventListener('click', sel2); g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sel2(); } });
     });
-    $('#pin-read').textContent = ST.length + ' stations, latest reading ' + (date ? dly(date) : '') + '. Press a pin.';
+    $('#pin-read').textContent = ST.length + ' of the 25 stations reported on ' + (date ? dly(date) : 'the latest day') + '. Press a pin.';
   }
 
   load().then(function (r) {

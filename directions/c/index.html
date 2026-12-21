@@ -10,6 +10,7 @@
 (function () {
   var t = null; try { t = localStorage.getItem('c-theme'); } catch (e) {}
   var q = /[?&]theme=(light|dark)/.exec(location.search); if (q) t = q[1];
+  if (/[?&]static=1/.test(location.search)) document.documentElement.className += ' nt';
   if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   document.documentElement.setAttribute('data-theme', t);
   try { if (localStorage.getItem('c-motion') === 'off') document.documentElement.classList.add('paused'); } catch (e) {}
@@ -64,9 +65,9 @@
 <!-- HERO -->
 <section class="hero" id="hero" aria-labelledby="h-hero">
   <div class="hero-copy">
-    <p class="role">AI/ML engineer, B.Tech AI &amp; ML at NMIMS MPSTME Shirpur, 2023 to 2027</p>
+    <p class="role">AI/ML engineer: LLM and RAG systems, model compression and serving, forecasting</p>
     <h1 id="h-hero">Aditya Gadwal</h1>
-    <p class="lede">I build LLM and RAG systems, compress models so they serve on ordinary hardware, and forecast. Everything below is a working object from one of five projects: press things.</p>
+    <p class="lede">Five projects, each one built as a working object on this desk. Press things. I am a B.Tech AI &amp; ML student at NMIMS MPSTME Shirpur, 2023 to 2027.</p>
     <div class="cta">
       <a class="btn red press" href="https://github.com/hippomasters" rel="noopener"><svg width="18" height="18" aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>
       <a class="btn plain press" href="https://huggingface.co/adityatrha" rel="noopener"><svg width="18" height="18" aria-hidden="true"><use href="#i-hf"/></svg>Hugging Face</a>
@@ -85,11 +86,11 @@
     <div class="sheet">
       <h2 class="sheet-h">Shipped</h2>
       <ol class="ship">
-        <li><a href="#recorder"><span class="sn">Audio Q&amp;A</span><span class="sd">Ask a meeting recording a question and get the answer with speaker and time, all on a local machine. Right passage in the top 5 for 94.7% of 1,037 held-out questions.</span></a></li>
-        <li><a href="#scanner"><span class="sn">Document AI</span><span class="sd">8-bit and 4-bit PaddleOCR-VL-1.6 on Hugging Face. 31% smaller and 1.16× faster at 4 bit.</span></a></li>
-        <li><a href="#station"><span class="sn">Delhi PM2.5 forecast</span><span class="sd">A 7-day forecast, rebuilt every morning from 25 CPCB stations. Typical miss 17 µg/m³ at one day.</span></a></li>
-        <li><a href="#vinyl"><span class="sn">Vinyl Bar</span><span class="sd">A Spotify panel for Linux desktops. v0.2.0, packages for Arch, Debian and Fedora.</span></a></li>
-        <li><a href="#keys"><span class="sn">OKeyLitCtl</span><span class="sd">Kernel module and CLI for the HP OMEN four-zone keyboard. Reads colours back, refuses untested hardware.</span></a></li>
+        <li><a href="#recorder"><span class="sn">Audio Q&amp;A</span><span class="sd">Answers questions about a meeting recording, with speaker and time. Runs locally.</span></a></li>
+        <li><a href="#scanner"><span class="sn">Document AI</span><span class="sd">8-bit and 4-bit PaddleOCR-VL-1.6 on Hugging Face, 31% smaller at 4 bit.</span></a></li>
+        <li><a href="#station"><span class="sn">Delhi PM2.5 forecast</span><span class="sd">A 7-day forecast, rebuilt every morning from 25 CPCB stations.</span></a></li>
+        <li><a href="#vinyl"><span class="sn">Vinyl Bar</span><span class="sd">A Spotify panel for Linux desktops, v0.2.0.</span></a></li>
+        <li><a href="#keys"><span class="sn">OKeyLitCtl</span><span class="sd">Kernel module and CLI for the HP OMEN four-zone keyboard.</span></a></li>
       </ol>
     </div>
     <button class="lamp press" id="lamp" type="button" aria-label="Desk lamp. Switch between day and night desk" title="Desk lamp"><svg viewBox="0 0 120 150" width="96" height="120" aria-hidden="true">
@@ -123,6 +124,7 @@
             <text x="38" y="58" class="c-lt2" id="c-side">Side A, 24 min 10 s</text>
             <path d="M26 30h268M26 46h268" class="c-rule"/>
             <rect x="62" y="86" width="196" height="66" rx="33" class="c-win"/>
+            <path d="M96 145L132 156H188L224 145" class="c-path"/><circle cx="132" cy="156" r="4" class="c-post"/><circle cx="188" cy="156" r="4" class="c-post"/><rect x="152" y="150" width="16" height="10" rx="2" class="c-head"/>
             <circle cx="108" cy="119" r="26" class="c-tape" id="tapeL"/><circle cx="212" cy="119" r="14" class="c-tape" id="tapeR"/>
             <g id="reelL" class="reel" transform="translate(108 119)"><circle r="14" class="c-hub"/><path d="M0 -14V14M-12 -7L12 7M-12 7L12 -7" class="c-spoke"/><circle r="4" class="c-pin"/></g>
             <g id="reelR" class="reel" transform="translate(212 119)"><circle r="14" class="c-hub"/><path d="M0 -14V14M-12 -7L12 7M-12 7L12 -7" class="c-spoke"/><circle r="4" class="c-pin"/></g>
@@ -130,8 +132,9 @@
           </svg>
         </div>
         <div class="meters">
+          <p class="m-lab">Tape position</p>
           <div class="counter" id="cnt" role="img" aria-label="Tape counter 0:00"><span>0</span><span>0</span><b>:</b><span>0</span><span>0</span></div>
-          <svg class="vu" viewBox="0 0 120 70" role="img" aria-label="Level meter"><rect x="1" y="1" width="118" height="68" rx="6" class="vu-face"/><path d="M14 52A50 50 0 0 1 106 52" class="vu-arc"/><path d="M80 29A50 50 0 0 1 106 52" class="vu-red"/><g class="vu-ticks"><path d="M14 52l5 -2M26 37l5 3M48 25l2 5M70 24l-2 5M91 33l-3 4M106 52l-5 -2"/></g><text x="60" y="62" text-anchor="middle" class="vu-t">level</text><g id="needle" transform="rotate(-38 60 60)"><path d="M60 60L60 22" class="vu-n"/></g><circle cx="60" cy="60" r="4" class="vu-pin"/></svg>
+          <svg class="vu" viewBox="0 0 120 70" role="img" aria-label="Level meter"><rect x="1" y="1" width="118" height="68" rx="6" class="vu-face"/><path d="M14 52A50 50 0 0 1 106 52" class="vu-arc"/><path d="M80 29A50 50 0 0 1 106 52" class="vu-red"/><g class="vu-ticks"><path d="M14 52l5 -2M26 37l5 3M48 25l2 5M70 24l-2 5M91 33l-3 4M106 52l-5 -2"/></g><text x="14" y="64" class="vu-n1">-20</text><text x="106" y="64" text-anchor="end" class="vu-n1">+3 dB</text><text x="60" y="48" text-anchor="middle" class="vu-t">VU</text><g id="needle" transform="rotate(-38 60 60)"><path d="M60 60L60 22" class="vu-n"/></g><circle cx="60" cy="60" r="4" class="vu-pin"/></svg>
         </div>
       </div>
       <div class="rc-keys" role="group" aria-label="Transport">
@@ -290,6 +293,7 @@
       </div>
       <div class="tubes" id="tubes" role="group" aria-label="Seven-day forecast. Press a day for details."></div>
       <div class="legend" id="legend" aria-label="CPCB categories in µg/m³"></div>
+      <p class="card-note">Each tube fills to the forecast, in µg/m³. The bracket on it is the likely range, 90% of the time.</p>
     </div>
 
     <div class="gauge-box">
@@ -355,7 +359,11 @@
               <button class="wicon" id="vb-icon" type="button" aria-expanded="false" aria-controls="vb-panel" aria-label="Vinyl Bar icon. Opens or closes the panel"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9.500" fill="none" stroke="currentColor" stroke-width="1.800"/><circle cx="12" cy="12" r="5.500" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/><circle cx="12" cy="12" r="1.800" fill="currentColor"/><path class="wi-glint" d="M12 2.500a9.500 9.500 0 018 4.500" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/></svg></button>
               <span class="wclock" id="vb-clock">--:--</span></span>
           </div>
-          <div class="wall" aria-hidden="true"><span class="term"><b>~</b> okeylitctl colors <i>FF5A36,2F9BFF,3DDC84,FFD23F</i><br><b>~</b> vinyl-bar --version<br>vinyl-bar 0.2.0</span></div>
+          <svg class="hills" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120L70 70L130 110L210 40L290 105L350 70L400 100V200H0Z" fill="#2c4a5e"/><path d="M0 160L90 110L170 150L260 95L340 140L400 120V200H0Z" fill="#1b3040"/></svg>
+          <div class="wall" aria-hidden="true"><div class="wt"><i></i><i></i><i></i><span>Terminal</span></div><div class="term-body"><b>~</b> vinyl-bar --version
+vinyl-bar 0.2.0
+<b>~</b> okeylitctl colors <i>FF5A36,2F9BFF,3DDC84,FFD23F</i>
+<b>~</b> </div></div>
           <div class="vb-panel" id="vb-panel" hidden>
             <div class="vp-now">
               <div class="turn" aria-hidden="true"><div class="record" id="vb-record"><div class="vlabel"></div></div><i class="arm" id="vb-arm"></i></div>
