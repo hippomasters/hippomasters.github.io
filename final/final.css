@@ -205,3 +205,4 @@
   #dmap .pl text{font-size:40px}
   #dmap .yl{display:none}
 }
+.lamp svg .l-bulb{fill:#ffe9a6;stroke:var(--line)!important;stroke-width:2!important}:root[data-theme=dark] .lamp svg .l-bulb{fill:#ffd98a;filter:drop-shadow(0 0 6px rgba(255,200,110,.9))}
