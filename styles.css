@@ -500,3 +500,21 @@ body.nocat #cat,body.nocat #hearts{display:none}
   .md{font-size:12px;padding:14px}
 }
 @media (max-width:420px){.wmod{display:none}.waybar{gap:8px}.wclock{font-size:12px}}
+
+/* clarity pass */
+.proj-label{font-size:var(--f2);font-weight:700;color:var(--acc-t);margin-bottom:14px}
+.lead.sub{margin-top:16px;font-size:var(--f4);color:var(--t1)}
+.big-figs.many{gap:clamp(14px,2.6vh,28px)}
+.big-figs.many dd{font-size:clamp(40px,5vw,76px)}
+.big-figs.many dd:after{margin-top:8px}
+.air-badge{display:flex;align-items:center;justify-content:center;gap:10px;font-size:var(--f1);font-weight:600;color:var(--t1);margin:-12px 0 16px}
+.air-badge i{width:9px;height:9px;border-radius:50%;background:var(--c-good)}
+.air-badge.saved i{background:var(--t3)}
+.spot{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#eee8d9}
+.shot{margin:0 0 8px;display:grid;gap:10px;justify-items:start}
+.shot img{width:min(100%,360px);height:auto;display:block;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+.shot figcaption{font-size:var(--f1);color:var(--t2)}
+.lede{color:var(--t1);opacity:.86}
+.hero .kicker{color:var(--t1);opacity:.82}
+.shelf .ds{color:var(--t1);opacity:.8}
+@media (max-width:760px){.big-figs.many dd{font-size:36px}.s-proof{min-height:auto}}

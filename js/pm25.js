@@ -141,6 +141,8 @@
     chart(city); map(st); pick(0); var cs = document.getElementById('chart-scroll'); cs.scrollLeft = cs.scrollWidth;
     var live = $('#air-live'); live.classList.toggle('saved', !res.live);
     $('#air-stamp').textContent = res.live ? 'Live data. Forecast made ' + F[0].Issued + ', updated every morning.' : 'Forecast made ' + F[0].Issued + ', from the saved copy of the data.';
+    var bd = $('#air-badge'); bd.classList.toggle('saved', !res.live);
+    bd.lastChild.textContent = 'Forecast made ' + F[0].Issued + ' · ' + (res.live ? 'Live from GitHub' : 'Bundled copy');
     document.documentElement.setAttribute('data-air', res.live ? 'live' : 'saved');
     if (drawn) $('#air-svg').classList.add('go');
   });

@@ -24,6 +24,9 @@ window.CORPUS = [
   { p: 'Audio Q&A', r: 'audio-qa-app', t: 'The tests run on the CPU with no models, with python -m pytest -q tests, and run in CI on GitHub Actions. The scope is English only, with no fine-tuning.', k: 'tests ci github actions pytest scope engineering' },
   { p: 'Audio Q&A', r: 'audio-qa-app', t: 'The first prototype (version 1) used Whisper, pyannote and ChromaDB and is kept in legacy/v1. The rebuild replaced it with the current speech models, SQLite search and a measured evaluation.', k: 'history legacy prototype chromadb rebuild v1' },
 
+  { p: 'Audio Q&A', r: 'audio-qa-app', t: 'Time per question: the laptop median from retrieval plus answer generation is 4.13 seconds (p95 7.27 s) for Qwen 3.5 9B with the top 5 passages, over 150 questions.', k: 'seconds per question latency median fast speed time laptop 4.1' },
+  { p: 'Audio Q&A', r: 'audio-qa-app', t: 'The repository has 114 automated tests across 14 files. They run on the CPU without models and run in CI on GitHub Actions.', k: 'tests 114 automated ci quality engineering pytest' },
+
   /* ---------- Document AI ---------- */
   { p: 'Document AI', r: 'paddleocr-vl-quantization-capstone', t: 'Document AI is a capstone project that compresses PaddleOCR-VL-1.6, a model that reads document pages into text, tables and formulas. It provides 8-bit and 4-bit weight-only GPTQ versions with the code and evidence for a full OmniDocBench v1.6 benchmark against the original BF16 model.', k: 'overview capstone ocr document parsing compression quantization what is' },
   { p: 'Document AI', r: 'paddleocr-vl-quantization-capstone', t: 'The page pipeline has three steps: PP-DocLayoutV3 finds the regions on the page (text, tables, formulas), each region crop goes to PaddleOCR-VL-1.6 served with vLLM, and the regions are joined into Markdown and a structured JSON file. Only the recognition model is quantized.', k: 'pipeline layout recognition vllm serving markdown json how it works' },
@@ -54,6 +57,9 @@ window.CORPUS = [
   { p: 'Delhi PM2.5 forecast', r: 'delhi-pm25-forecast', t: 'Simpler statistical models (TSLM, ETS, ARIMA) and pre-trained models were tested as benchmarks before the final ensemble was chosen. The full method is in docs/TECHNICAL_REPORT.md.', k: 'benchmarks arima ets baseline models compared technical report' },
   { p: 'Delhi PM2.5 forecast', r: 'delhi-pm25-forecast', t: 'The forecast table is public at report/forecast.csv in the repository, with columns for the day, the PM2.5 forecast, the CPCB category and the 5th and 95th percentile range. This website reads that file live and falls back to a saved copy.', k: 'data csv open data api live website fetch use the data' },
   { p: 'Delhi PM2.5 forecast', r: 'delhi-pm25-forecast', t: 'On a 4-thread CPU one LightGBM refit takes about 19 seconds, one neural network refit with 5 seeds about 21 seconds, and the whole dynamic harmonic regression backtest 43 seconds.', k: 'runtime compute cost cpu time train speed' },
+
+  { p: 'Delhi PM2.5 forecast', r: 'delhi-pm25-forecast', t: 'Over the 11,620 backtest forecasts the ensemble\'s average error is 21.1 µg/m³ against 31.5 for "same as today", which is 33% lower.', k: 'thirty three percent 33 lower error mae improvement average better naive' },
+  { p: 'Delhi PM2.5 forecast', r: 'delhi-pm25-forecast', t: 'The data are hourly PM2.5 readings from 25 CPCB stations, with training data starting on 2018-01-01, plus weather forecasts.', k: 'hourly since 2018 data stations readings' },
 
   /* ---------- Vinyl Bar ---------- */
   { p: 'Vinyl Bar', r: 'vinyl-bar', t: 'Vinyl Bar is a small Spotify player for Linux desktops: one icon in Waybar and a glass panel that opens on tap. The panel has Now Playing with seek, shuffle, repeat, like and volume, a device list, the library, search and the queue.', k: 'overview what is vinyl bar spotify linux waybar panel player' },

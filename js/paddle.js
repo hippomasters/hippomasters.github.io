@@ -111,7 +111,7 @@
   }
 
   /* ---------- precision explorer ---------- */
-  var DOTS = $('#pd-dots'), LAB = ['Text', 'Tables', 'Formulas', 'Reading order'], DC = ['var(--t3)', 'var(--a)', 'var(--b)'], DN = ['16 bit', '8 bit', '4 bit'];
+  var DOTS = $('#pd-dots'), LAB = ['Text', 'Tables', 'Formulas', 'Reading order'], DC = ['var(--t3)', 'var(--a)', 'var(--b)'], DN = ['Original', '8-bit', '4-bit'];
   var DX0 = 118, DX1 = 408, lo = 85, hi = 100;
   function dx(v) { return DX0 + (v - lo) / (hi - lo) * (DX1 - DX0); }
   function drawDots(sel) {
@@ -119,7 +119,7 @@
     [0, 1, 2].forEach(function (k) { mk('circle', { cx: 130 + k * 92, cy: 14, r: 5, fill: DC[k] }, DOTS); tx(DOTS, 140 + k * 92, 18, 12, DN[k]); });
     for (var v = lo; v <= hi; v += 5) { mk('line', { x1: dx(v), x2: dx(v), y1: 34, y2: 214, stroke: 'var(--line)' }, DOTS); tx(DOTS, dx(v), 232, 11, String(v), { 'text-anchor': 'middle' }); }
     mk('line', { x1: DX0, x2: DX1, y1: 214, y2: 214, stroke: 'var(--line2)' }, DOTS);
-    tx(DOTS, (DX0 + DX1) / 2, 246, 11, 'score out of 100, axis starts at 85', { 'text-anchor': 'middle' });
+    tx(DOTS, (DX0 + DX1) / 2, 246, 11, 'score out of 100', { 'text-anchor': 'middle' });
     LAB.forEach(function (l, i) {
       var y = 68 + i * 44; mk('line', { x1: DX0, x2: DX1, y1: y, y2: y, stroke: 'var(--line)', 'stroke-dasharray': '2 4' }, DOTS);
       tx(DOTS, 4, y + 4, 13, l, { 'class': 'rl' });
@@ -154,7 +154,7 @@
     num($('#pd-gb'), m.gb, 2); num($('#pd-overall'), m.overall, 2); num($('#pd-sec'), m.sec, 2);
     $('#pd-delta').textContent = m.delta; $('#pd-ph').textContent = m.ph;
     $('#pd-bar').style.width = (m.gb / 1.92 * 100) + '%';
-    $('#pd-sub').textContent = 'Score by part at ' + DN[i] + '. The axis is cropped to 85 to 100.';
+    $('#pd-sub').textContent = 'Score by part, ' + DN[i] + ' model.';
     scanDur = m.sec * 600; drawDots(i);
     if (fromUser && window.SND) SND.play('detent');
   }
