@@ -43,6 +43,7 @@
   function q(s) { return document.querySelector(s); }
   function click(s) { var e = typeof s === 'string' ? q(s) : s; if (e) e.click(); }
   var SPOTS = [
+    { sec: '#hero', perch: '#hero .sheet', ctl: null },
     { sec: '#recorder', perch: '#recorder .chat', ctl: '#recorder .chat .chip', tip: 'Ask it something',
       show: function () { click('#recorder .chat .chip'); setTimeout(function () { click('#recorder .chat .cite'); }, 1300); } },
     { sec: '#scanner', perch: '#scanner .ocr-out', ctl: '#ocr-read', tip: 'Watch it read', show: function () { click('#ocr-read'); } },
