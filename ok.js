@@ -56,7 +56,7 @@
     svg.setAttribute('aria-label', 'HP OMEN keyboard. ' + ZN.map(function (n, i) { return n + ' ' + C.zones[i]; }).join(', '));
   }
   function showCmd(extra) { term.textContent = ''; var l = el('span'); l.append(el('span', 'p', '$ '), document.createTextNode(cmd() + '\n')); term.appendChild(l); if (extra) term.appendChild(extra); }
-  function reset() { TO.forEach(clearTimeout); TO = []; busy = false; vl.forEach(function (li) { li.classList.remove('on', 'bad'); }); $('#cmp-t').textContent = 'waiting'; $('#run').disabled = false; showCmd(refused ? null : el('span', 'd', 'Not run yet. Press "Run on the laptop".')); }
+  function reset() { TO.forEach(clearTimeout); TO = []; busy = false; vl.forEach(function (li) { li.classList.remove('on', 'bad'); }); $('#cmp-t').textContent = 'waiting'; $('#run').disabled = false; showCmd(refused ? null : el('span', 'd', 'Not run yet. Press "Apply colours".')); }
   function selectZone(i) { sel = i; render(); }
   function set(h) { C.setZone(sel, h, 'ok'); }
   C.onZones.push(function (i, from) { if (from !== 'ok' || true) { if (from === 'hero') sel = i; render(); reset(); } });

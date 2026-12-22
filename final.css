@@ -243,6 +243,14 @@
 @media (prefers-reduced-motion:reduce){.g-bub.tip{animation:none}}
 
 /* phone: the menu wraps instead of hiding links off-screen, and the bar scrolls away so it never covers section titles */
+/* OKeyLitCtl: the facts sit under the keyboard, so the left column is not empty next to the controls */
+.ok-left{display:grid;gap:28px;align-content:start}
+.ok-facts{gap:16px;padding:20px 22px}
+.ok-facts .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;font-size:15px;line-height:1.4}
+.ok-facts .facts li{display:grid;gap:2px;color:var(--oink2)}
+.ok-facts .facts b{color:var(--oink);font-size:16px;font-weight:800}
+.ok-facts .btn{justify-self:start}
+@media (max-width:600px){.ok-facts .facts{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){
   .top{position:relative}
   .nav{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none;gap:6px}

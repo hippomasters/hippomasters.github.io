@@ -325,16 +325,27 @@
 <section class="room" id="keys" aria-labelledby="h-ok">
   <header class="room-h">
     <h2 class="tape" id="h-ok">OKeyLitCtl</h2>
-    <p class="what">A Linux kernel module and command-line tool that sets the four-zone RGB keyboard on HP OMEN laptops through the firmware WMI interface. It writes only the colour bytes, reads them back to check, and refuses a laptop it has not been tested on.</p>
+    <p class="what">A Linux kernel module and command-line tool that sets the four-zone RGB keyboard on HP OMEN laptops through the firmware WMI interface. It writes only the colour bytes, reads them back to check, and stops on laptops it has not been tested on.</p>
   </header>
 
   <div class="ok-grid">
+    <div class="ok-left">
     <div class="laptop">
       <div class="deck">
         <i class="screw s1"></i><i class="screw s2"></i>
         <svg id="kb" viewBox="0 0 912 356" role="group" aria-label="HP OMEN keyboard in four lighting zones"></svg>
       </div>
       <div class="hinge" aria-hidden="true"></div>
+    </div>
+    <div class="plate ok-facts">
+      <ul class="facts">
+        <li><b>Zone order</b>Right, Center, Left, WASD, as the firmware numbers them</li>
+        <li><b>Install</b>A kernel module packaged with DKMS, rebuilt on kernel updates</li>
+        <li><b>Firmware</b>Talks to it over WMI and writes only the colour bytes</li>
+        <li><b>Safe by design</b>Reads the colours back and stops on untested laptops</li>
+      </ul>
+      <a class="btn plain press" href="https://github.com/hippomasters/okeylitctl" rel="noopener"><svg width="18" height="18" aria-hidden="true"><use href="#i-gh"/></svg>okeylitctl on GitHub</a>
+    </div>
     </div>
 
     <div class="ctl">
@@ -357,18 +368,6 @@
         <li data-s="r"><i></i><b>Read back</b><span>from the firmware</span></li>
         <li data-s="c"><i></i><b>Compare</b><span id="cmp-t">waiting</span></li>
       </ol>
-    </div>
-  </div>
-
-  <div class="under">
-    <div class="plate wide">
-      <ul class="facts">
-        <li>Firmware zone order: <b>Right, Center, Left, WASD</b></li>
-        <li>Kernel module installed as a DKMS package</li>
-        <li>Talks to the firmware over WMI and writes only the colour bytes</li>
-        <li>Reads the bytes back and refuses hardware it has not been tested on</li>
-      </ul>
-      <a class="btn plain press" href="https://github.com/hippomasters/okeylitctl" rel="noopener"><svg width="18" height="18" aria-hidden="true"><use href="#i-gh"/></svg>okeylitctl</a>
     </div>
   </div>
 </section>
