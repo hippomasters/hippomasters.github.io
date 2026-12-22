@@ -91,7 +91,8 @@
   function go(k) {
     i = k; var s = STEPS[k], sec = q(s.sec); target = q(s.perch) || sec; below = false;
     walking(true); bub.hidden = true;
-    scrollTo({ top: Math.max(0, target.getBoundingClientRect().top + scrollY - 250), behavior: reduced() || instant ? 'instant' : 'smooth' });
+    var hb = (q('.top') || { offsetHeight: 64 }).offsetHeight;
+    scrollTo({ top: Math.max(0, Math.min(target.getBoundingClientRect().top + scrollY - 250, sec.getBoundingClientRect().top + scrollY - hb - 8)), behavior: reduced() || instant ? 'instant' : 'smooth' });
     settle(function () {
       if (!running || i !== k) return;
       place(true);
