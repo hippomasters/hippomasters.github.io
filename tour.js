@@ -46,14 +46,23 @@
     wrap.style.transition = anim && !reduced() ? 'transform .9s cubic-bezier(.4,.1,.2,1)' : 'none';
     wrap.style.transform = 'translate(' + x + 'px,' + y + 'px)';
   }
-  addEventListener('scroll', function () { if (!wrap.hidden) place(false); }, { passive: true });
-  addEventListener('resize', function () { if (!wrap.hidden) place(false); });
+  addEventListener('scroll', function () { if (!wrap.hidden) { place(false); fit(); } }, { passive: true });
+  addEventListener('resize', function () { if (!wrap.hidden) { place(false); fit(); } });
 
   function say(text, buttons) {
     bub.textContent = ''; bub.appendChild(el('p', null, text));
     var row = el('div', 'g-row');
     buttons.forEach(function (b) { var x = el('button', 'g-btn press' + (b.main ? ' main' : ''), b.t); x.type = 'button'; x.addEventListener('click', b.f); row.appendChild(x); });
     bub.appendChild(row); var f = row.querySelector('.main') || row.firstChild; if (f) f.focus({ preventScroll: true });
+    fit();
+  }
+  /* if the bubble would sit on the section's title or intro text, dock it in the bottom corner instead */
+  function hit(a, b) { return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top; }
+  function fit() {
+    bub.style.left = bub.style.top = bub.style.right = bub.style.bottom = ''; if (bub.hidden || !target) return;
+    var sec = target.closest('section'); if (!sec) return;
+    var br = bub.getBoundingClientRect(), bad = $$('.room-h h2, .room-h p, .tape, h3', sec).some(function (e) { return hit(br, e.getBoundingClientRect()); });
+    if (bad) { var wr = wrap.getBoundingClientRect(); bub.style.right = 'auto'; bub.style.bottom = 'auto'; bub.style.left = (innerWidth - 16 - br.width - wr.left) + 'px'; bub.style.top = (innerHeight - 16 - br.height - wr.top) + 'px'; }
   }
   function q(s) { return document.querySelector(s); }
   function click(s) { var e = typeof s === 'string' ? q(s) : s; if (e) e.click(); }
