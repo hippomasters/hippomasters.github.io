@@ -117,19 +117,17 @@
   }
   function hide() { running = false; wrap.hidden = true; walking(false); }
   function offer() {
-    target = null; wrap.hidden = false; bub.hidden = false;
-    say('Hi. Want a quick tour? I will walk you through the five projects and press the buttons for you.', [
-      { t: 'Show me around', main: true, f: function () { Snd.play('clunk'); start(); } },
-      { t: 'No thanks', f: function () { try { localStorage.setItem('c-tour', 'seen'); } catch (e) {} hide(); } }
-    ]);
-    /* try a few corners and keep the first where the bubble covers none of the hero's words or buttons */
-    var keep = $$('.hero h1, .hero .kicker, .hero .role, .hero .lede, .hero .cta, .hero .sheet, .hero .lamp');
-    var spots = [['corner-br'], ['corner-tr'], ['corner']];
-    for (var n = 0; n < spots.length; n++) {
-      below = spots[n][0]; place(false);
-      var br = bub.getBoundingClientRect();
-      if (!keep.some(function (e) { return hit(br, e.getBoundingClientRect()); })) return;
-    }
+    /* the offer sits in the page flow under the hero buttons, so it never covers anything */
+    var cta = q('.hero .cta'); if (!cta || q('.tour-offer')) return;
+    var box = el('div', 'tour-offer'), mini = el('canvas'); mini.width = 32; mini.height = 24; mini.setAttribute('aria-hidden', 'true');
+    pose = 'sit'; draw(); mini.getContext('2d').drawImage(cv, 0, 0);
+    var t = el('p', null, 'New here? The desk cat can walk you through the five projects and press the buttons for you.');
+    var yes = el('button', 'g-btn main press', 'Show me around'), no = el('button', 'g-btn press', 'No thanks'); yes.type = no.type = 'button';
+    function gone() { try { localStorage.setItem('c-tour', 'seen'); } catch (e) {} box.remove(); }
+    yes.addEventListener('click', function () { Snd.play('clunk'); gone(); start(); });
+    no.addEventListener('click', gone);
+    var row = el('div', 'g-row'); row.append(yes, no); var txt = el('div'); txt.append(t, row);
+    box.append(mini, txt); cta.after(box);
   }
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && !wrap.hidden) hide(); });
 
@@ -145,6 +143,6 @@
   var seen = null; try { seen = localStorage.getItem('c-tour'); } catch (e) {}
   var tq = /[?&]tour=(\d)/.exec(location.search);
   if (tq) { running = true; wrap.hidden = false; setTimeout(function () { go(+tq[1]); }, 300); }
-  else if (!seen) setTimeout(function () { if (scrollY < innerHeight * .6 && wrap.hidden) offer(); }, 2500);
+  else if (!seen) setTimeout(offer, 1200);
   window.__tour = { start: start, offer: offer, hide: hide };
 })();
