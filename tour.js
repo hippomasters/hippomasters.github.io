@@ -40,9 +40,11 @@
     var r = target ? target.getBoundingClientRect() : { top: innerHeight - 40, right: innerWidth - 16, left: innerWidth - 300, bottom: innerHeight - 40 };
     var x, y;
     if (below === 'corner') { x = 16; y = innerHeight - CH - 10; }
+    else if (below === 'corner-br') { x = innerWidth - CW - 16; y = innerHeight - CH - 10; }
+    else if (below === 'corner-tr') { x = innerWidth - CW - 16; y = 68; }
     else if (below) { x = Math.max(8, r.left - 8); y = Math.min(innerHeight - CH - 8, r.bottom + 14); }
     else { x = Math.max(8, Math.min(innerWidth - CW - 8, r.right - CW - 18)); y = Math.max(60, Math.min(innerHeight - CH - 8, r.top - CH + 8)); }
-    wrap.classList.toggle('flip', x < innerWidth / 2); wrap.classList.toggle('low', below === true);
+    wrap.classList.toggle('flip', x < innerWidth / 2); wrap.classList.toggle('low', below === true || below === 'corner-tr');
     wrap.style.transition = anim && !reduced() ? 'transform .9s cubic-bezier(.4,.1,.2,1)' : 'none';
     wrap.style.transform = 'translate(' + x + 'px,' + y + 'px)';
   }
@@ -115,11 +117,19 @@
   }
   function hide() { running = false; wrap.hidden = true; walking(false); }
   function offer() {
-    target = null; below = 'corner'; wrap.hidden = false; bub.hidden = false; place(false);
+    target = null; wrap.hidden = false; bub.hidden = false;
     say('Hi. Want a quick tour? I will walk you through the five projects and press the buttons for you.', [
       { t: 'Show me around', main: true, f: function () { Snd.play('clunk'); start(); } },
       { t: 'No thanks', f: function () { try { localStorage.setItem('c-tour', 'seen'); } catch (e) {} hide(); } }
     ]);
+    /* try a few corners and keep the first where the bubble covers none of the hero's words or buttons */
+    var keep = $$('.hero h1, .hero .kicker, .hero .role, .hero .lede, .hero .cta, .hero .sheet, .hero .lamp');
+    var spots = [['corner-br'], ['corner-tr'], ['corner']];
+    for (var n = 0; n < spots.length; n++) {
+      below = spots[n][0]; place(false);
+      var br = bub.getBoundingClientRect();
+      if (!keep.some(function (e) { return hit(br, e.getBoundingClientRect()); })) return;
+    }
   }
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && !wrap.hidden) hide(); });
 
