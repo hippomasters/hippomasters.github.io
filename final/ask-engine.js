@@ -22,7 +22,7 @@
     limit: 'limitation limits', weak: 'limits limitation', problem: 'limitation limits', fail: 'limitation limits'
   };
   var PROJ = [
-    { re: /audio|meeting|transcri|speaker|recording|whisper|diariz/, p: 'Audio Q&A' },
+    { re: /audio|meeting|transcri|speaker|recording|whisper|diariz/, p: 'Audio Q&A RAG' },
     { re: /document|ocr|paddle|gptq|quantiz|compress|omnidoc|capstone|vllm/, p: 'PaddleOCR-VL Quantization' },
     { re: /delhi|pm2|pollut|air\b|forecast|cpcb|aqi/, p: 'Delhi PM2.5 forecast' },
     { re: /vinyl|spotify|waybar|spotifyd|panel/, p: 'Vinyl Bar' },
