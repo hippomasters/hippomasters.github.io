@@ -59,6 +59,7 @@
     { sec: '#station', perch: '#station .air-chart .paper-box', ctl: null },
     { sec: '#vinyl', perch: '#vinyl .monitor', ctl: '#vb-icon', tip: 'Open the panel', show: function () { var pn = q('#vb-panel'); if (pn && pn.hidden) click('#vb-icon'); } },
     { sec: '#keys', perch: '#keys .laptop', ctl: '#sw', tip: 'Pick a colour', show: function () { var s = $$('#sw button'); if (s[2]) s[2].click(); } },
+    { sec: '#ask', perch: '#ask-form', ctl: '#ask-samples', tip: 'Ask about my work', show: function () { click('#ask-samples button'); } },
     { sec: '#ask', perch: '#ask .card-out', ctl: '#ask-samples', tip: 'Ask about my work', show: function () { click('#ask-samples button'); } }
   ];
   SPOTS.forEach(function (s) { s.el = q(s.perch); s.secEl = q(s.sec); });
