@@ -87,10 +87,10 @@
     var date = ST[0] ? ST[0].Date : '';
     var W = 320, Hh = 320, k = Math.cos((a + b) / 2 * Math.PI / 180), dx = (d - c) * k, dy = b - a, sc = Math.min((W - 70) / dx, (Hh - 70) / dy), ox = (W - dx * sc) / 2, oy = (Hh - dy * sc) / 2;
     mk('rect', { x: ox - 14, y: oy - 14, width: dx * sc + 28, height: dy * sc + 28, rx: 10, fill: 'rgba(246,220,180,.1)', stroke: 'rgba(246,220,180,.5)', 'stroke-width': 1.5, 'stroke-dasharray': '4 4' }, s);
-    var ccx = ox + (77.209 - c) * k * sc, ccy = oy + (b - 28.6139) * sc; mk('circle', { cx: ccx, cy: ccy, r: 3.5, fill: '#f6dcb4' }, s); mk('text', { x: ccx + 7, y: ccy + 4, 'font-size': 11, 'font-weight': 700, fill: '#f6dcb4' }, s).textContent = 'Connaught Place';
+    var ccx = ox + (77.209 - c) * k * sc, ccy = oy + (b - 28.6139) * sc; mk('circle', { cx: ccx, cy: ccy, r: 3.5, fill: '#f6dcb4' }, s); mk('text', { x: 8, y: 300, 'font-size': 11, 'font-weight': 700, fill: '#f6dcb4' }, s).textContent = '◎ Connaught Place (city centre marker)'; mk('circle', { cx: ccx, cy: ccy, r: 9, fill: 'none', stroke: '#f6dcb4', 'stroke-width': 1.5, 'stroke-dasharray': '2 2' }, s);
     mk('text', { x: 300, y: 22, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: '#f6dcb4' }, s).textContent = 'N';
     mk('path', { d: 'M300 28V48M295 33L300 26L305 33', stroke: '#f6dcb4', 'stroke-width': 2.2, fill: 'none', 'stroke-linecap': 'round' }, s);
-    mk('text', { x: 10, y: 314, 'font-size': 10, fill: '#f6dcb4' }, s).textContent = 'Stations placed by real latitude and longitude';
+    mk('text', { x: 8, y: 316, 'font-size': 9, fill: '#f6dcb4' }, s).textContent = 'Stations placed by real latitude and longitude';
     ST.map(function (t) { return { t: t, y: oy + (b - +t.Latitude) * sc, x: ox + (+t.Longitude - c) * k * sc }; }).sort(function (p, q) { return p.y - q.y; }).forEach(function (p) {
       var v = +p.t.PM25, ct = cat(v), g = mk('g', { 'class': 'pin', tabindex: 0, role: 'button', 'aria-label': p.t.Station + ': ' + Math.round(v) + ' micrograms per cubic metre, ' + ct.n }, s);
       mk('line', { x1: p.x, y1: p.y, x2: p.x + 2, y2: p.y + 10 }, g); mk('circle', { cx: p.x, cy: p.y, r: 7, fill: ct.c, 'class': 'hd' }, g);
