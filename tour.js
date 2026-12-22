@@ -44,10 +44,16 @@
   function click(s) { var e = typeof s === 'string' ? q(s) : s; if (e) e.click(); }
   var SPOTS = [
     { sec: '#hero', perch: '#hero .sheet', ctl: null },
+    { sec: '#recorder', perch: '#recorder .mfile', ctl: null },
+    { sec: '#recorder', perch: '#recorder .aq-stats', ctl: null },
     { sec: '#recorder', perch: '#recorder .chat', ctl: '#recorder .chat .chip', tip: 'Ask it something',
       show: function () { click('#recorder .chat .chip'); setTimeout(function () { click('#recorder .chat .cite'); }, 1300); } },
+    { sec: '#scanner', perch: '#scanner .scan-pg', ctl: null },
     { sec: '#scanner', perch: '#scanner .ocr-out', ctl: '#ocr-read', tip: 'Watch it read', show: function () { click('#ocr-read'); } },
     { sec: '#scanner', perch: '#scanner .carts', ctl: null },
+    { sec: '#scanner', perch: '#scanner .acc-row', ctl: null },
+    { sec: '#station', perch: '#station .bs', ctl: null },
+    { sec: '#station', perch: '#station .phone', ctl: null },
     { sec: '#station', perch: '#station .mapbox', ctl: '#dmap', tip: 'Tap a station',
       show: function () { var pins = $$('#dmap .pin'); if (pins.length) pins[Math.floor(pins.length / 2)].dispatchEvent(new MouseEvent('click', { bubbles: true })); } },
     { sec: '#station', perch: '#station .air-chart .paper-box', ctl: null },
@@ -60,9 +66,9 @@
   var touched = {}; /* sections the visitor already used */
   SPOTS.forEach(function (s) { s.secEl.addEventListener('pointerdown', function (e) { if (e.isTrusted) touched[s.sec] = true; }, true); });
 
-  var CW = 96, CH = 72, HB = function () { return (q('.top') || { offsetHeight: 64 }).offsetHeight; };
+  var CW = 96, CH = 72, HB = function () { var t = q('.top'); return t ? Math.max(0, t.getBoundingClientRect().bottom) : 0; };
   function visible(s) { var r = s.el.getBoundingClientRect(); return r.top > HB() + CH - 10 && r.top < innerHeight - 40 && r.width > 200; }
-  function pick() { var best = null, bd = 1e9; SPOTS.forEach(function (s) { if (!visible(s)) return; var r = s.el.getBoundingClientRect(), d = Math.abs(r.top - innerHeight * .38); if (d < bd) { bd = d; best = s; } }); return best; }
+  function pick() { var best = null, bd = 1e9; SPOTS.forEach(function (s) { if (!visible(s)) return; var r = s.el.getBoundingClientRect(), d = Math.abs(r.top - innerHeight * .38) - (s.ctl && !S.shown[s.sec] ? 160 : 0); if (d < bd) { bd = d; best = s; } }); return best; }
 
   /* ---- behaviour ---- */
   var S = { spot: null, x: innerWidth - 160, tx: null, mode: 'sit', until: 0, dwell: 0, hidden: false, last: performance.now(), shown: {}, busy: false };
