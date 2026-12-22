@@ -53,7 +53,7 @@
       var v = +f.PM25, c = cat(v), b = el('button', 'tube press'); b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', f.DayLabel + ': ' + Math.round(v) + ' micrograms per cubic metre, ' + c.n + ', likely range ' + f.Low90 + ' to ' + f.High90);
       var gl = el('span', 'glassv'), fl = el('span', 'fill'), rg = el('span', 'rng'); fl.style.setProperty('--c', c.c); fl.style.setProperty('--h', '0%');
       var lo = +f.Low90 / SM * 100, hi = Math.min(100, +f.High90 / SM * 100); rg.style.bottom = lo + '%'; rg.style.height = Math.max(2, hi - lo) + '%';
-      gl.append(fl, rg); b.append(gl, el('span', 'v', Math.round(v)), el('span', 'dn', f.DayLabel)); box.appendChild(b); tubes.push(b);
+      gl.append(fl, rg); b.append(gl, el('span', 'v', Math.round(v)), el('span', 'rg2', f.Low90 + '–' + f.High90), el('span', 'dn', f.DayLabel)); box.appendChild(b); tubes.push(b);
       b.addEventListener('click', function () { pick(i, true); });
       setTimeout(function () { fl.style.setProperty('--h', Math.min(100, v / SM * 100) + '%'); }, 120 + i * 90);
     });
@@ -85,11 +85,15 @@
     var s = $('#pins'); s.textContent = ''; var la = ST.map(function (t) { return +t.Latitude; }), lo = ST.map(function (t) { return +t.Longitude; });
     var a = Math.min.apply(null, la), b = Math.max.apply(null, la), c = Math.min.apply(null, lo), d = Math.max.apply(null, lo);
     var date = ST[0] ? ST[0].Date : '';
-    var n = mk('text', { x: 300, y: 22, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: '#f6dcb4' }, s); n.textContent = 'N';
+    var W = 320, Hh = 320, k = Math.cos((a + b) / 2 * Math.PI / 180), dx = (d - c) * k, dy = b - a, sc = Math.min((W - 70) / dx, (Hh - 70) / dy), ox = (W - dx * sc) / 2, oy = (Hh - dy * sc) / 2;
+    mk('rect', { x: ox - 14, y: oy - 14, width: dx * sc + 28, height: dy * sc + 28, rx: 10, fill: 'rgba(246,220,180,.1)', stroke: 'rgba(246,220,180,.5)', 'stroke-width': 1.5, 'stroke-dasharray': '4 4' }, s);
+    var ccx = ox + (77.209 - c) * k * sc, ccy = oy + (b - 28.6139) * sc; mk('circle', { cx: ccx, cy: ccy, r: 3.5, fill: '#f6dcb4' }, s); mk('text', { x: ccx + 7, y: ccy + 4, 'font-size': 11, 'font-weight': 700, fill: '#f6dcb4' }, s).textContent = 'Connaught Place';
+    mk('text', { x: 300, y: 22, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: '#f6dcb4' }, s).textContent = 'N';
     mk('path', { d: 'M300 28V48M295 33L300 26L305 33', stroke: '#f6dcb4', 'stroke-width': 2.2, fill: 'none', 'stroke-linecap': 'round' }, s);
-    ST.map(function (t) { return { t: t, y: 20 + (1 - (+t.Latitude - a) / (b - a)) * 190, x: 22 + (+t.Longitude - c) / (d - c) * 276 }; }).sort(function (p, q) { return p.y - q.y; }).forEach(function (p) {
+    mk('text', { x: 10, y: 314, 'font-size': 10, fill: '#f6dcb4' }, s).textContent = 'Stations placed by real latitude and longitude';
+    ST.map(function (t) { return { t: t, y: oy + (b - +t.Latitude) * sc, x: ox + (+t.Longitude - c) * k * sc }; }).sort(function (p, q) { return p.y - q.y; }).forEach(function (p) {
       var v = +p.t.PM25, ct = cat(v), g = mk('g', { 'class': 'pin', tabindex: 0, role: 'button', 'aria-label': p.t.Station + ': ' + Math.round(v) + ' micrograms per cubic metre, ' + ct.n }, s);
-      mk('line', { x1: p.x, y1: p.y, x2: p.x + 3, y2: p.y + 16 }, g); mk('circle', { cx: p.x, cy: p.y, r: 8, fill: ct.c, 'class': 'hd' }, g);
+      mk('line', { x1: p.x, y1: p.y, x2: p.x + 2, y2: p.y + 10 }, g); mk('circle', { cx: p.x, cy: p.y, r: 7, fill: ct.c, 'class': 'hd' }, g);
       function sel2() { $$('.pin', s).forEach(function (q) { q.classList.remove('sel'); }); g.classList.add('sel'); $('#pin-read').textContent = p.t.Station + ': ' + Math.round(v) + ' µg/m³, ' + ct.n + ', ' + dly(p.t.Date) + '.'; Snd.play('pop'); }
       g.addEventListener('click', sel2); g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sel2(); } });
     });

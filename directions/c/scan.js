@@ -23,7 +23,7 @@
     var m = P.M[i];
     function put(id, v, d) { var e = $(id); if (tween) D.tween(e, v, d); else e.textContent = v.toFixed(d); }
     put('#gb', m.gb, 2); put('#ov', m.overall, 2); put('#sc', m.sec, 2); $('#ph').textContent = m.ph;
-    $('#dsz').textContent = m.name + (m.delta ? ' ' + m.delta : ''); $('#dsp').textContent = SPEED[i] + ' vs BF16';
+    $('#dsz').textContent = i === 0 ? 'Original (BF16)' : m.name + ' ' + m.delta; $('#dsp').textContent = SPEED[i] + ' speed vs original';
     var sub = $('#sub'); sub.textContent = '';
     P.SUBN.forEach(function (n, k) {
       var v = m.sub[k], b = P.M[0].sub[k], row = el('div', 'sub-r'), bk = el('div', 'bk'), f = el('i'), u = el('u');
@@ -38,7 +38,7 @@
   var dial = $('#dial'), knob = $('#knob'), ANG = [-60, 0, 60], radios = $$('.dl');
   function setSel(i, user) {
     if (i === sel && user !== 'init') return; var was = sel; sel = i;
-    knob.style.transform = 'rotate(' + ANG[i] + 'deg)'; dial.setAttribute('aria-valuenow', i); dial.setAttribute('aria-valuetext', ['16 bit, BF16', '8 bit, W8A16', '4 bit, W4A16'][i]);
+    knob.style.transform = 'rotate(' + ANG[i] + 'deg)'; dial.setAttribute('aria-valuenow', i); dial.setAttribute('aria-valuetext', ['Original, 16-bit', '8-bit, 20% smaller', '4-bit, 31% smaller'][i]);
     radios.forEach(function (b, k) { b.setAttribute('aria-checked', String(k === i)); });
     if (user !== 'init') Snd.play('detent'); setNums(i, user !== 'init');
   }

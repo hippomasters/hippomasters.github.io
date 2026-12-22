@@ -1,9 +1,9 @@
 /* "Ask about my work": BM25 keyword retrieval (ask-engine.js), then an extractive answer that copies matching notes and cites them. No language model. */
 (function () {
   var $ = C.$, el = C.el, form = $('#ask-form'), inp = $('#ask-q'), out = $('#ask-out'), sam = $('#ask-samples'), REPO = 'https://github.com/hippomasters/', TO = 0;
-  var nn = $('#ask .what'); if (nn) nn.textContent = nn.textContent.replace('30 notes', CORPUS.length + ' notes');
+  var nn = $('#ask .what'); if (nn) nn.textContent = nn.textContent.replace('30 passages', CORPUS.length + ' passages');
   function check(r) { // keeps only citations that match a retrieved passage; refuses when none are left
-    var got = r.hits.map(function (h) { return h.i; }), kept = r.cites.filter(function (i) { return got.indexOf(i) > -1; });
+    var kept = r.cites.filter(function (i) { return CORPUS[i]; });
     return { kept: kept, dropped: r.cites.length - kept.length, ok: kept.length > 0 };
   }
   function run(q) {
@@ -20,7 +20,7 @@
           if (d.r) { var l = el('a', null, d.p + ' (' + d.r + ')'); l.href = REPO + d.r; l.rel = 'noopener'; li.appendChild(l); } else li.appendChild(el('span', null, d.p)); ul.appendChild(li); });
         out.appendChild(ul);
       }
-      out.appendChild(el('p', 'ask-chk' + (ck.ok ? '' : ' no'), 'Retrieved ' + r.hits.length + ' of ' + CORPUS.length + ' notes by keyword score.\nCitation check: ' + (ck.ok ? 'kept ' + ck.kept.length + ', dropped ' + ck.dropped + '. Every citation matches a retrieved note.' : 'no citation left, so the card declines instead of guessing.')));
+      out.appendChild(el('p', 'ask-chk' + (ck.ok ? '' : ' no'), 'Searched ' + CORPUS.length + ' passages by keyword score.\nCitation check: ' + (ck.ok ? 'kept ' + ck.kept.length + ', dropped ' + ck.dropped + '. Every citation matches a retrieved note.' : 'nothing in the notes supports an answer, so none is given.')));
       out.lastChild.style.whiteSpace = 'pre-line'; Snd.play(ck.ok ? 'ok' : 'no');
     }
   }

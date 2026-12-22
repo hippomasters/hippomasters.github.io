@@ -67,9 +67,11 @@
   <div class="hero-copy">
     <p class="role">AI/ML engineer: LLM and RAG systems, model compression and serving, forecasting</p>
     <h1 id="h-hero">Aditya Gadwal</h1>
-    <p class="lede">Five projects, each one built as a working object on this desk. Press things. I am a B.Tech AI &amp; ML student at NMIMS MPSTME Shirpur, 2023 to 2027.</p>
+    <p class="lede">Final-year B.Tech AI &amp; ML student (class of 2027), looking for AI/ML engineer roles. Below are five projects, each built as a working object you can press.</p>
     <div class="cta">
-      <a class="btn red press" href="https://github.com/hippomasters" rel="noopener"><svg width="18" height="18" aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>
+      <a class="btn red big press" href="#recorder">See the work</a>
+      <a class="btn plain press" href="../../assets/Aditya_Gadwal_Resume.pdf">Resume</a>
+      <a class="btn plain press" href="https://github.com/hippomasters" rel="noopener"><svg width="18" height="18" aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>
       <a class="btn plain press" href="https://huggingface.co/adityatrha" rel="noopener"><svg width="18" height="18" aria-hidden="true"><use href="#i-hf"/></svg>Hugging Face</a>
     </div>
     <div class="zonekeys" role="group" aria-label="Four keyboard zones. Each key changes that zone's colour.">
@@ -77,7 +79,7 @@
       <button type="button" class="zk press" data-z="1"><span class="cap"><i></i></span><b>Center</b></button>
       <button type="button" class="zk press" data-z="2"><span class="cap"><i></i></span><b>Left</b></button>
       <button type="button" class="zk press" data-z="3"><span class="cap"><i></i></span><b>WASD</b></button>
-      <span class="zk-note">Press a key. It recolours that zone on the OKeyLitCtl keyboard below.</span>
+      <span class="zk-note">Desk toy: these keys recolour the OKeyLitCtl keyboard further down.</span>
     </div>
   </div>
 
@@ -121,7 +123,7 @@
             <rect x="4" y="4" width="312" height="160" rx="12" class="c-shell"/>
             <rect x="26" y="14" width="268" height="62" rx="5" class="c-label"/>
             <text x="38" y="38" class="c-lt1">Sample meeting</text>
-            <text x="38" y="58" class="c-lt2" id="c-side">Side A, 24 min 10 s</text>
+            <text x="38" y="58" class="c-lt2" id="c-side">10 clips, 28 s of speech</text>
             <path d="M26 30h268M26 46h268" class="c-rule"/>
             <rect x="62" y="86" width="196" height="66" rx="33" class="c-win"/>
             <path d="M102 146L132 157H188L216 133" class="c-path"/><circle cx="132" cy="156" r="4" class="c-post"/><circle cx="188" cy="156" r="4" class="c-post"/><rect x="152" y="150" width="16" height="10" rx="2" class="c-head"/>
@@ -164,9 +166,9 @@
       <p class="slot-h">Ask the recording</p>
       <div class="stickers" id="stk" role="group" aria-label="Sample questions"></div>
       <div class="printer" aria-label="Receipt printer">
-        <div class="p-head"><span class="p-led" id="p-led"></span><span class="p-name">Receipts</span></div>
+        <div class="p-head"><span class="p-led" id="p-led"></span><span class="p-name">Answers</span></div>
         <div class="p-slot"></div>
-        <div class="p-out"><div class="receipt" id="rcp" aria-live="polite"><p class="r-idle">Pick a question. The answer prints here with the speaker and time.</p></div></div>
+        <div class="p-out"><div class="receipt" id="rcp" aria-live="polite"><p class="r-idle">Pick a question. The answer prints here with its source: speaker and time.</p></div></div>
       </div>
     </div>
   </div>
@@ -176,7 +178,7 @@
       <li><button type="button" class="stg press" aria-pressed="false" data-d="Cohere Transcribe 2.0 turns the audio into text. NVIDIA Nemotron-3-Diarization labels who spoke when.">Transcribe and diarize</button></li>
       <li><button type="button" class="stg press" aria-pressed="false" data-d="Every speaker turn becomes a passage in SQLite. FTS5 searches by keyword and sqlite-vec by meaning, and the two run together as hybrid search.">Hybrid search</button></li>
       <li><button type="button" class="stg press" aria-pressed="false" data-d="Qwen3-Reranker reads each candidate against the question and keeps the best five.">Rerank to top 5</button></li>
-      <li><button type="button" class="stg press" aria-pressed="false" data-d="A local language model served by Ollama writes the answer through LangChain structured output, with an answerable flag and the passages it used.">Local LLM answer</button></li>
+      <li><button type="button" class="stg press" aria-pressed="false" data-d="Qwen 3.5 9B, served locally by Ollama, writes the answer through LangChain structured output, with an answerable flag and the passages it used.">Local LLM answer</button></li>
       <li><button type="button" class="stg press" aria-pressed="false" data-d="The citation check drops citations that do not match a retrieved passage and refuses if none are left.">Citation check</button></li>
     </ol>
     <p class="stg-d" id="stg-d" aria-live="polite">Press a stage to see what it does.</p>
@@ -186,9 +188,11 @@
           <i class="bars" aria-hidden="true"><u style="--w:20.2%"></u><u class="b" style="--w:27.1%"></u></i></div>
         <div><dt>Words given to the right speaker</dt><dd><b>93.3%</b><span class="vs">vs 88.6%</span></dd>
           <i class="bars" aria-hidden="true"><u style="--w:93.3%"></u><u class="b" style="--w:88.6%"></u></i></div>
-        <div><dt>Right passage in the top 5</dt><dd><b>94.7%</b><span class="vs">of 1,037 held-out questions over 60 AMI meetings</span></dd>
+        <div><dt>Right passage in the top 5</dt><dd><b>94.7%</b><span class="vs">of answerable test questions, from a held-out set of 1,037 over 60 AMI meetings</span></dd>
           <i class="bars" aria-hidden="true"><u style="--w:94.7%"></u></i></div>
         <div><dt>New recording to first answer</dt><dd><b>26 s</b><span class="vs">median, 11 to 31 minute recordings, RTX 4070 Laptop</span></dd></div>
+        <div><dt>Time per question</dt><dd><b>4.1 s</b><span class="vs">median per question</span></dd></div>
+        <div><dt>Automated tests</dt><dd><b>114</b><span class="vs">tests, run by CI</span></dd></div>
       </dl>
       <a class="btn plain press" href="https://github.com/hippomasters/audio-qa-app" rel="noopener"><svg width="18" height="18" aria-hidden="true"><use href="#i-gh"/></svg>audio-qa-app</a>
     </div>
@@ -199,6 +203,7 @@
 <section class="room" id="scanner" aria-labelledby="h-scan">
   <header class="room-h">
     <h2 class="tape" id="h-scan">Document AI</h2>
+    <p class="subtag">Capstone: PaddleOCR-VL quantization</p>
     <p class="what">A capstone on PaddleOCR-VL-1.6, the model that reads scanned pages into text, tables and formulas. I compressed it to 8 and 4 bits, measured it on all 1,651 pages of OmniDocBench v1.6, served it with vLLM and released both versions on Hugging Face. Turn the dial.</p>
   </header>
 
@@ -214,8 +219,9 @@
         <i class="corner c1"></i><i class="corner c2"></i>
       </div>
       <div class="sc-panel">
+        <p class="dial-cap">Precision: how the model's weights are stored</p>
         <div class="dial-box">
-          <div class="dial" id="dial" role="slider" tabindex="0" aria-label="Weight precision" aria-valuemin="0" aria-valuemax="2" aria-valuenow="0" aria-valuetext="16 bit, BF16">
+          <div class="dial" id="dial" role="slider" tabindex="0" aria-label="Precision" aria-valuemin="0" aria-valuemax="2" aria-valuenow="0" aria-valuetext="Original, 16-bit">
             <svg viewBox="0 0 160 160" aria-hidden="true">
               <g class="d-ticks"><path d="M80 12V22M26 36L33 43M134 36L127 43"/></g>
               <circle cx="80" cy="84" r="46" class="d-skirt"/>
@@ -223,9 +229,9 @@
             </svg>
           </div>
           <div class="d-labels" role="radiogroup" aria-label="Weights stored in">
-            <button type="button" role="radio" aria-checked="true" class="dl press" data-i="0">16 bit</button>
-            <button type="button" role="radio" aria-checked="false" class="dl press" data-i="1">8 bit</button>
-            <button type="button" role="radio" aria-checked="false" class="dl press" data-i="2">4 bit</button>
+            <button type="button" role="radio" aria-checked="true" class="dl press" data-i="0">Original</button>
+            <button type="button" role="radio" aria-checked="false" class="dl press" data-i="1">8-bit, 20% smaller</button>
+            <button type="button" role="radio" aria-checked="false" class="dl press" data-i="2">4-bit, 31% smaller</button>
           </div>
         </div>
         <div class="lcds">
@@ -281,7 +287,7 @@
 <section class="room" id="station" aria-labelledby="h-pm">
   <header class="room-h">
     <h2 class="tape" id="h-pm">Delhi PM2.5 forecast</h2>
-    <p class="what">A 7-day forecast of Delhi's daily PM2.5, rebuilt every morning from 25 CPCB monitoring stations plus weather forecasts. Three models are averaged and a calibration step gives the likely range. The numbers below load live from the project's repository.</p>
+    <p class="what">A 7-day forecast of Delhi's daily PM2.5, rebuilt every morning from 25 CPCB monitoring stations plus weather forecasts. Three models are averaged and a calibration step gives the likely range. It learns from hourly readings from 25 CPCB stations since 2018. The numbers below load live from the project's repository.</p>
   </header>
 
   <div class="pm-grid">
@@ -293,7 +299,7 @@
       </div>
       <div class="tubes" id="tubes" role="group" aria-label="Seven-day forecast. Press a day for details."></div>
       <div class="legend" id="legend" aria-label="CPCB categories in µg/m³"></div>
-      <p class="card-note">Each tube fills to the forecast, in µg/m³. The bracket on it is the likely range, 90% of the time.</p>
+      <p class="card-note">Each tube fills to the forecast, in µg/m³. The bold bracket on it, and the low–high numbers under it, are the likely range (90%).</p>
     </div>
 
     <div class="gauge-box">
@@ -314,7 +320,7 @@
 
     <div class="pins-box">
       <h3 class="mini">The 25 stations, latest reading</h3>
-      <div class="board"><svg id="pins" viewBox="0 0 320 240" role="group" aria-label="Station map. Press a pin for the reading."></svg></div>
+      <div class="board"><svg id="pins" viewBox="0 0 320 320" role="group" aria-label="Station map. Press a pin for the reading."></svg></div>
       <p class="trace-read" id="pin-read" aria-live="polite">Press a pin.</p>
       <p class="card-note">Pin colours follow the same bands as the forecast card.</p>
     </div>
@@ -322,6 +328,7 @@
 
   <div class="under">
     <div class="plate wide">
+      <div class="lead-stat"><b>33% lower</b><span>average error than "same as today": 21.1 vs 31.5 µg/m³ over 11,620 backtest forecasts</span></div>
       <div class="miss" aria-label="Typical miss in µg/m³, the forecast against assuming tomorrow equals today">
         <h3 class="mini">Typical miss, 11,620 backtest forecasts, 2022 to 2026</h3>
         <table><thead><tr><th scope="col">Days ahead</th><th scope="col">This forecast</th><th scope="col">Same as today</th></tr></thead>
@@ -346,7 +353,7 @@
 <section class="room" id="vinyl" aria-labelledby="h-vb">
   <header class="room-h">
     <h2 class="tape" id="h-vb">Vinyl Bar</h2>
-    <p class="what">A Spotify panel for Linux desktops. One icon sits in Waybar and opens a native GTK 4 and libadwaita panel with what is playing, your playlists and search. Press the vinyl icon in the bar.</p>
+    <p class="what">A Spotify player for Linux desktops. Waybar is the status bar along the top of many Linux desktops, and Vinyl Bar adds one icon to it. Press that icon to open the player: what is playing, your playlists and search.</p>
   </header>
 
   <div class="vb-grid">
@@ -361,10 +368,7 @@
               <span class="wclock" id="vb-clock">--:--</span></span>
           </div>
           <svg class="hills" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120L70 70L130 110L210 40L290 105L350 70L400 100V200H0Z" fill="#2c4a5e"/><path d="M0 160L90 110L170 150L260 95L340 140L400 120V200H0Z" fill="#1b3040"/></svg>
-          <div class="wall" aria-hidden="true"><div class="wt"><i></i><i></i><i></i><span>Terminal</span></div><div class="term-body"><b>~</b> vinyl-bar --version
-vinyl-bar 0.2.0
-<b>~</b> okeylitctl colors <i>FF5A36,2F9BFF,3DDC84,FFD23F</i>
-<b>~</b> </div></div>
+
           <div class="vb-panel" id="vb-panel" hidden>
             <div class="vp-now">
               <div class="turn" aria-hidden="true"><div class="record" id="vb-record"><div class="vlabel"></div></div><i class="arm" id="vb-arm"></i></div>
@@ -404,10 +408,11 @@ vinyl-bar 0.2.0
       </div>
       <p class="pk-d" id="pk-d" aria-live="polite">Arch Linux package, built by CI.</p>
       <ul class="facts">
-        <li>Playback: a local Spotify Connect player</li>
-        <li>Library, playlists and search: the Spotify Web API</li>
-        <li>Bar: a native Waybar module</li>
-        <li>Panel: GTK 4 and libadwaita</li>
+        <li>A native GTK 4 app, not a web page in a window</li>
+        <li>Packages for Arch, Debian and Fedora, built by CI</li>
+        <li>v0.2.0 released</li>
+        <li>Playback through a local Spotify Connect player; library, playlists and search through the Spotify Web API</li>
+        <li>The bar icon is a native Waybar module; the panel uses libadwaita</li>
       </ul>
       <a class="btn plain press" href="https://github.com/hippomasters/vinyl-bar" rel="noopener"><svg width="18" height="18" aria-hidden="true"><use href="#i-gh"/></svg>vinyl-bar</a>
     </div>
@@ -442,7 +447,8 @@ vinyl-bar 0.2.0
       <div class="term" id="term-box">
         <div class="term-bar"><i></i><i></i><i></i><span>terminal</span><button type="button" class="copy press" id="copy" aria-label="Copy the command"><svg width="16" height="16" aria-hidden="true"><use href="#i-copy"/></svg><span id="copy-t">Copy</span></button></div>
         <pre class="term-out" id="term" role="log" aria-live="polite"></pre>
-        <button type="button" class="go press" id="run"><svg width="18" height="18" aria-hidden="true"><use href="#i-play"/></svg>Run on the laptop</button>
+        <button type="button" class="go press" id="run"><svg width="18" height="18" aria-hidden="true"><use href="#i-play"/></svg>Apply colours</button>
+        <p class="hint">Writes the four zones, then reads them back to check.</p>
       </div>
       <ol class="verify" id="verify" aria-label="Write, read back, compare">
         <li data-s="w"><i></i><b>Write</b><span>colour bytes only</span></li>
@@ -481,7 +487,7 @@ vinyl-bar 0.2.0
 <section class="room" id="ask" aria-labelledby="h-ask">
   <header class="room-h">
     <h2 class="tape" id="h-ask">Ask about my work</h2>
-    <p class="what">A small search over 30 notes taken from my project READMEs and measured results. It scores them by keyword (BM25), re-ranks the top matches, then copies the best sentences into the answer and cites them. There is no language model here, so it only says what the notes say, and it declines when they do not cover the question.</p>
+    <p class="what">Searches my project notes and answers with the source. The notes come from the project READMEs and measured results, 78 passages in all. Each answer is the matching passage itself, with a link to the repository it came from.</p>
   </header>
   <div class="ask-grid">
     <div class="catalog">
