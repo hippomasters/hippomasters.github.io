@@ -241,3 +241,11 @@
 .g-hearts .heart{top:-6px}
 @keyframes toIn{from{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){.g-bub.tip{animation:none}}
+
+/* phone: the menu wraps instead of hiding links off-screen, and the bar scrolls away so it never covers section titles */
+@media (max-width:760px){
+  .top{position:relative}
+  .nav{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none;gap:6px}
+  .nav a{font-size:13.5px;padding:3px 10px}
+  html{scroll-padding-top:12px}
+}
